@@ -1361,9 +1361,9 @@ h4 {
 .atlas-card-map {
   width: 100%;
   height: auto;
-  aspect-ratio: 1.8;
+  aspect-ratio: 1.5;
   object-fit: cover;
-  object-position: center 46%;
+  object-position: center 40%;
   display: block;
 }
 
