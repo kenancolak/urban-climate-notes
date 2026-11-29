@@ -1,3 +1,4 @@
+import { EqualLandCard } from './EqualLand';
 import cvSections from './cv-content.json';
 import { useEffect, useState } from 'react';
 import { academicService, availability, biography, contactEmail, cvUrl, identity, legalQualification, profileLinks, projects, researchPractice, writingProject, musicInterests } from './profile';
@@ -26,19 +27,14 @@ export function AcademicHero() {
     <div className="identity-block">
       <h1 id="profile-name">Kenan Çolak<span className="name-rule" aria-hidden="true" /></h1>
       <p className="hero-subtitle">Urban climate and planning</p>
-      <p className="hero-availability"><span className="status-dot" aria-hidden="true" />{availability}</p>
       <p className="research-identity">{identity}</p>
       <div className="profile-actions">
-        {cvUrl ? <a className="primary-action" href={cvUrl} download>Download CV</a> : <span className="pending-action">Download CV <small>PDF to be added</small></span>}
-        <a className="secondary-action" href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+        <a className="primary-action" href="/research/">View Research</a>
+        {cvUrl && <a className="secondary-action" href={cvUrl} download>Download CV</a>}
       </div>
-      <ProfileLinks />
     </div>
-    <aside className="research-focus" aria-label="Research focus and availability">
-      <p className="eyebrow">Research focus</p>
-      <p className="focus-statement">Urban form.<br />Surface temperature.<br />Change over time.</p>
-      <div className="focus-locations"><span>Antalya</span><span>Metro Vancouver</span><span>Europe <small>Planned</small></span></div>
-    </aside>
+    <EqualLandCard featured />
+    <div className="hero-profile-links"><ProfileLinks /></div>
   </section>;
 }
 
@@ -48,6 +44,7 @@ export function ProjectCards({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
     <div className="project-topline"><span className="project-index">0{index + 1}</span><span className="project-status">{project.status}</span></div>
     <Heading><a href={`/research/#${project.id}`}>{project.title}</a></Heading>
     <dl><dt>Question</dt><dd>{project.question}</dd><dt>Study area</dt><dd>{project.area}</dd><dt>Data and methods</dt><dd>{project.id === 'antalya' ? <>{project.methods.replace(' (see Methods).', '')} (<a href="/methods/">see Methods</a>).</> : project.methods}</dd></dl>
+    {project.publicationUrl && <p className="project-publication"><a className="text-link" href={project.publicationUrl}>Read the Urban Climate article →</a></p>}
   </article>)}</div>;
 }
 

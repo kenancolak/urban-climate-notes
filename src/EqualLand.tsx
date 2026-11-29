@@ -14,6 +14,21 @@ const countries = [
   },
 ];
 
+export function EqualLandCard({ featured = false }: { featured?: boolean }) {
+  const href = import.meta.env.BASE_URL + 'research/equal-people-unequal-land/';
+  return (
+    <article className={featured ? 'atlas-card atlas-card-featured' : 'atlas-card atlas-card-research'}>
+      <div className="atlas-card-copy">
+        <h2><a href={href}>Equal People, Unequal Land</a></h2>
+        <p>How much land does each quarter of a country’s population occupy? Explore the maps for Poland and Italy.</p>
+        <a className="text-link" href={href}>Explore the atlas <span aria-hidden="true">→</span></a>
+      </div>
+      <img className="atlas-card-map" src={atlasPath + 'Poland_2025_Population.webp'} width={1080} height={1350}
+        alt="Poland divided into four sectors with equal shares of the modelled population" />
+    </article>
+  );
+}
+
 export default function EqualLand() {
   return (
     <article className="prose-page equal-land">

@@ -1321,3 +1321,66 @@ h4 {
     grid-template-columns: 1fr;
   }
 }
+
+.academic-hero {
+  align-items: start;
+  column-gap: clamp(1.5rem, 5vw, 4.5rem);
+  row-gap: 1rem;
+  padding-block: clamp(1.8rem, 4vw, 3.5rem) 2.4rem;
+}
+
+.hero-profile-links {
+  grid-column: 1 / -1;
+}
+
+.hero-profile-links .profile-links {
+  margin: 0;
+}
+
+.atlas-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--green);
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+}
+
+.atlas-card h2 {
+  font-size: clamp(1.45rem, 2.7vw, 2.1rem);
+  line-height: 1.15;
+  margin: 0 0 .5rem;
+}
+
+.atlas-card-copy p {
+  font-size: .92rem;
+  line-height: 1.5;
+  margin: 0 0 .6rem;
+}
+
+.atlas-card-map {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.8;
+  object-fit: cover;
+  object-position: center 46%;
+  display: block;
+}
+
+.atlas-card-research {
+  align-items: center;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  margin-bottom: 1.5rem;
+}
+
+.project-publication {
+  margin: 1rem 0 0;
+}
+
+@media (max-width: 720px) {
+  .academic-hero { padding-top: 1.2rem; }
+  .identity-block h1 { margin: .35rem 0 .75rem; }
+  .identity-block .name-rule { margin-top: .65rem; }
+  .identity-block .profile-actions { margin: 1rem 0 .4rem; }
+  .atlas-card-research { grid-template-columns: 1fr; }
+}

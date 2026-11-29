@@ -7,7 +7,7 @@ import { AcademicHero, AcademicAbout, CVPage, ContactPage, ProjectCards, ThemeTo
 import { UrbanClimateTodayCopenhagen, UrbanClimateTodayArticle, UrbanClimateTodayFinanceUpdate, UrbanClimateTodayArchive, UrbanClimateTodayHomeTeaser } from './UrbanClimateToday';
 import { getArticleMarkdown, getHeadings, getSeoForRoute, notes, publicationDate, sectionSearchContent, slugify } from './content';
 import type { Note } from './content';
-import EqualLand from './EqualLand';
+import EqualLand, { EqualLandCard } from './EqualLand';
 
 const baseUrl = import.meta.env.BASE_URL;
 
@@ -600,7 +600,7 @@ function MethodsPage() {
 }
 
 function ResearchPage() {
-  return <><PageIntro eyebrow="Research projects" title="Research" description="Urban morphology, surface temperature and change over time." /><ProjectCards /><section className="prose-page" aria-labelledby="equal-land-project"><h2 id="equal-land-project"><a href={routeHref('/research/equal-people-unequal-land')}>Equal People, Unequal Land</a></h2><p>Four equal population shares, four different areas. See the method, Python code and the first country maps.</p></section><section className="prose-page" aria-labelledby="research-areas"><h2 id="research-areas">Research areas</h2><ul>{['Urban Climate', 'Urban Morphology', 'Remote Sensing', 'GIS and Spatial Analysis', 'Climate-Responsive Planning'].map(area => <li key={area}>{area}</li>)}</ul></section></>;
+  return <><PageIntro eyebrow="Research projects" title="Research" description="Urban climate, urban form and population geography." /><EqualLandCard /><ProjectCards /><section className="prose-page" aria-labelledby="research-areas"><h2 id="research-areas">Research areas</h2><ul>{['Urban Climate', 'Urban Morphology', 'Remote Sensing', 'GIS and Spatial Analysis', 'Climate-Responsive Planning'].map(area => <li key={area}>{area}</li>)}</ul></section></>;
 }
 
 function NotFoundPage() {
