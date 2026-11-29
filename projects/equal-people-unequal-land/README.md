@@ -8,10 +8,17 @@ Run from this directory with Python 3.11 or newer and an internet connection.
 
 ```sh
 python -m pip install -r requirements.txt
+```
+
+Run `python atlas.py` and enter the country you want to study when prompted. You can also give the country name on the command line. For example, if you want to study Poland, run:
+
+```sh
 python atlas.py Poland
 ```
 
-Try `python atlas.py Italy` for the second example. The script accepts ISO3 codes and supported country names. It caches data under `sources/` and writes outputs under `results/<ISO3>/`, plus a SQLite database. Use `--root /path/to/workspace` to keep downloads and outputs elsewhere.
+The script accepts ISO3 codes and supported country names. Enclose names with spaces in quotes.
+
+The script caches data under `sources/` and writes outputs under `results/<ISO3>/`, plus a SQLite database. Use `--root /path/to/workspace` to keep downloads and outputs elsewhere.
 
 The script produces an analysis map, CSV, GeoJSON, input provenance and a JSON summary. The editorial plates on the project page use a separate visual layout. Missing city or trade data are reported in the summary. Countries that cross the antimeridian require a separate profile. Small countries and widely dispersed archipelagos need resolution and sensitivity checks.
 
