@@ -1,0 +1,61 @@
+const atlasPath = import.meta.env.BASE_URL + 'atlas/';
+const sourceUrl = 'https://github.com/kenancolak/urban-climate-notes/tree/main/projects/equal-people-unequal-land';
+
+const countries = [
+  {
+    name: 'Poland',
+    shares: '27.0%, 32.1%, 15.4% and 25.5%',
+    interpretation: 'Each sector contains about 9.56 million modelled residents. The largest sector covers 2.09 times the area of the smallest. The cutting lines turn 10.76° from the map grid. Q lies 42.5 km from the area centre and just 1.55 km from the population centre.',
+  },
+  {
+    name: 'Italy',
+    shares: '23.5%, 18.2%, 27.3% and 30.9%',
+    interpretation: 'The analysis includes Sicily and Sardinia. Each sector contains about 14.70 million modelled residents. Q lies near Florence, 137.7 km from the area centre, and the cutting lines turn 37.12°. Italy’s largest sector is 1.70 times the smallest by area. Its sector areas are more even than Poland’s even though Q lies farther from both centres.',
+  },
+];
+
+export default function EqualLand() {
+  return (
+    <article className="prose-page equal-land">
+      <header className="page-intro">
+        <p className="eyebrow">Research project · Population geography</p>
+        <h1>Equal People, Unequal Land</h1>
+        <p>If four sectors hold the same share of a country’s population, how different are their areas?</p>
+      </header>
+      <p><a href="#method">Method</a> · <a href="#poland">Poland</a> · <a href="#italy">Italy</a> · <a href={sourceUrl}>Python code on GitHub</a></p>
+      <section aria-labelledby="method">
+        <h2 id="method">How the atlas is made</h2>
+        <p>The method applies a problem from discrete geometry called <a href="https://www.maths.ed.ac.uk/~v1ranick/papers/matousek1x.pdf">mass equipartition</a>. Here the mass is modelled population. Two perpendicular lines divide that population into four equal shares. We then measure how much of the country lies in each sector. Administrative regions play no role in drawing the lines.</p>
+        <ol>
+          <li><strong>Prepare the population and boundary.</strong> These two maps use <a href="https://hub.worldpop.org/geodata/listing?id=136">WorldPop Global2 R2025A v1</a>, the constrained, UN-adjusted population counts for 2025 at approximately 1 km resolution, and the <a href="https://www.geoboundaries.org/api">geoBoundaries gbOpen ADM0</a> country boundary. We keep source cells whose centres fall inside the boundary and aggregate their population into 1 km squares on a country-centred Lambert azimuthal equal-area grid. The map reports the share of source raster population retained.</li>
+          <li><strong>Find the intersection and angle.</strong> For each trial angle, we place each line at the population-weighted median in its perpendicular direction. Each line then divides the population in half. We rotate the pair until each of the four sectors approaches 25%. The code scans a coarser grid, then refines candidate angles on the 1 km grid. When a line crosses a square, we allocate its population in proportion to the area on each side. We accept a maximum deviation of 0.10 percentage points and prefer the solution closest to the projection axes among those found.</li>
+          <li><strong>Measure areas and distances.</strong> We clip each sector to the country outline. Area shares use that polygon as the denominator and may include inland water. The largest share divided by the smallest gives the area ratio. G is the area centroid, P is the population-weighted centroid, and Q is the lines’ intersection. We report distances on the WGS84 ellipsoid. The grid angle describes the lines’ rotation. The compass bearing describes the direction from G to Q, measured clockwise from north.</li>
+          <li><strong>Read the trade compass.</strong> The companion graphic ranks partners by recorded bilateral goods imports plus exports in 2025, using <a href="https://comtrade.un.org/en/api-docs">UN Comtrade</a>. A spoke points from G toward the centre of the partner’s largest mapped landmass in <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Its length represents trade value. A similar direction by itself provides no evidence that trade shaped the population pattern.</li>
+        </ol>
+        <h3>What to check before comparing countries</h3>
+        <p>Several angles may satisfy the population target. A country’s outline, the territories included and the resolution of the population data can change the result. Small states and widely dispersed archipelagos need separate checks. An equal-population sector can contain disconnected pieces of land. The published figures are pilot results for the territorial scopes shown.</p>
+        <p><a href={sourceUrl}>Download the Python code and see how to reproduce the calculations on GitHub →</a></p>
+      </section>
+      <section aria-labelledby="countries">
+        <h2 id="countries">Country maps</h2>
+        {countries.map(({ name, shares, interpretation }) => (
+          <section key={name} aria-labelledby={name.toLowerCase()}>
+            <h3 id={name.toLowerCase()}>{name} · 2025</h3>
+            <p>From Q1 to Q4, the sectors cover {shares} of the country’s mapped area. {interpretation}</p>
+            <div className="equal-land-maps">
+              {(['Population', 'Trade'] as const).map((kind) => {
+                const url = `${atlasPath}${name}_2025_${kind}.webp`;
+                const caption = kind === 'Population' ? 'Population density and sector areas' : 'Trade compass and partner totals';
+                return <figure key={kind}><a href={url}><img src={url} width={1080} height={1350} loading="lazy" alt={`${name}, 2025. ${caption}.`} /></a><figcaption>{caption}</figcaption></figure>;
+              })}
+            </div>
+          </section>
+        ))}
+      </section>
+      <details lang="tr">
+        <summary>Türkçe yöntem özeti</summary>
+        <p>Ülkeyi, birbirine dik iki çizgiyle model nüfusunun dörtte birini taşıyan dört dilime ayırıyoruz. Çizgileri her açıda nüfusu ikiye bölecek biçimde kaydırıyor, dört dilim de %25 hedefine 0,10 yüzde puan içinde ulaşana kadar farklı açılar deniyoruz. Ardından dilimleri ülke sınırıyla kesip alan paylarını ölçüyoruz. G alan merkezi, P nüfus ağırlık merkezi, Q ise çizgilerin kesişimi. Ticaret pusulası, G’den başlıca ticaret ortaklarına doğru coğrafi yönü ve 2025 mal ticareti tutarını gösteriyor.</p>
+      </details>
+    </article>
+  );
+}
