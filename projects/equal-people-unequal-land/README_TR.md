@@ -16,13 +16,19 @@ Her ülke için:
 python atlas.py
 ```
 
-İstendiğinde ülke adını yaz. Doğrudan `python atlas.py Polonya` da çalışır. ISO3 kodu ve İngilizce ülke adları desteklenir. Polonya, Türkiye, Hollanda, Almanya, İspanya, Fransa, İtalya, Kanada, ABD ve Birleşik Krallık Türkçe olarak da girilebilir. Yeni ülke için kaynaklara ağ bağlantısı gerekir.
+Komut ülke adını sorduğunda çalışmak istediğiniz ülkeyi yazın. Ülke adını komut satırında da belirtebilirsiniz. Örneğin çalışmak istediğiniz ülke Polonya ise şu komutu kullanın:
+
+```bash
+python atlas.py Polonya
+```
+
+İngilizce ülke adları, ISO3 kodları ve kodda tanımlı Türkçe ülke adları kullanılabilir. Birden fazla kelimeden oluşan adları tırnak içine alın. Yeni ülke için kaynaklara ağ bağlantısı gerekir.
 
 ## Çıktılar
 
 - `equal_atlas.sqlite` ülke ve yıl bazında nüfus, sektör, şehir, ticaret ve kaynak tablolarını tutar. Aynı ülke ve yıl yeniden çalıştırıldığında ilgili satırlar güncellenir.
-- `results/POL/` Polonya paftasını (1080×1350), sektör/şehir/ticaret CSV dosyalarını, sektör GeoJSON'unu, özeti ve kaynak listesini içerir.
-- `sources/POL/` Polonya ham girdilerini içerir. Her kaynağın URL'si, SHA‑256 değeri ve dosya boyutu kaydedilir. Aynı kaynaklar tekrar kullanılır. Güncelleme için yeni bir çalışma dizini seçilebilir (`--root yeni_klasor`).
+- `results/<ISO3>/` seçilen ülkenin analiz haritasını (1080×1350), sektör/şehir/ticaret CSV dosyalarını, sektör GeoJSON'unu, özeti ve kaynak listesini içerir.
+- `sources/<ISO3>/` seçilen ülkenin ham girdilerini içerir. Her kaynağın URL'si, SHA‑256 değeri ve dosya boyutu kaydedilir. Aynı kaynaklar tekrar kullanılır. Güncelleme için yeni bir çalışma dizini seçilebilir (`--root yeni_klasor`).
 
 ## Nasıl hesaplanır?
 
