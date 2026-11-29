@@ -273,6 +273,6 @@ if __name__ == "__main__":
     parser.add_argument("--root",type=Path,default=Path(__file__).resolve().parent)
     args = parser.parse_args()
     try:
-        run(country(args.country or input("Ülke adı: ")),args.root)
+        run(country(args.country or input("Country name: ")),args.root)
     except (ValueError, LookupError, RuntimeError, requests.RequestException, OSError) as exc:
-        parser.exit(1,f"Atlas oluşturulamadı: {exc}\n")
+        parser.exit(1,f"Could not generate the atlas: {exc}\n")

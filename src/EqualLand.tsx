@@ -52,10 +52,6 @@ export default function EqualLand() {
           </section>
         ))}
       </section>
-      <details lang="tr">
-        <summary>Türkçe yöntem özeti</summary>
-        <p>Ülkeyi, birbirine dik iki çizgiyle model nüfusunun dörtte birini taşıyan dört dilime ayırıyoruz. Çizgileri her açıda nüfusu ikiye bölecek biçimde kaydırıyor, dört dilim de %25 hedefine 0,10 yüzde puan içinde ulaşana kadar farklı açılar deniyoruz. Ardından dilimleri ülke sınırıyla kesip alan paylarını ölçüyoruz. G alan merkezi, P nüfus ağırlık merkezi, Q ise çizgilerin kesişimi. Ticaret pusulası, G’den başlıca ticaret ortaklarına doğru coğrafi yönü ve 2025 mal ticareti tutarını gösteriyor.</p>
-      </details>
     </article>
   );
 }
