@@ -208,8 +208,8 @@ export const sectionSearchContent = [
   {
     title: 'Equal People, Unequal Land',
     href: '/research/equal-people-unequal-land',
-    description: 'A population atlas with four equal-population sectors per country. Read the method and explore Poland and Italy.',
-    content: 'Population geography atlas WorldPop equal population sectors spatial concentration Poland Italy trade compass Python GitHub',
+    description: 'A population atlas with four equal-population sectors per country. Read the method and explore seven European countries.',
+    content: 'Population geography atlas WorldPop equal population sectors spatial concentration France Germany Netherlands United Kingdom Italy Spain Poland trade compass Python GitHub',
   },
   {
     title: 'Research',

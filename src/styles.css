@@ -1424,3 +1424,15 @@ h4 {
   .editorial-hero, .editorial-updates { grid-template-columns: 1fr; }
   .editorial-updates article + article { border-inline-start: 0; border-top: 1px solid var(--line); padding-inline-start: 0; }
 }
+
+.equal-land-country-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1rem;
+  margin-block: 1rem 1.5rem;
+}
+
+.equal-land h2[id],
+.equal-land h3[id] {
+  scroll-margin-top: 8rem;
+}
