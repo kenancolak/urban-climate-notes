@@ -3,8 +3,8 @@ import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import logo from '../images/urban-climate-notes-logo.jpg';
-import { AcademicHero, AcademicAbout, CVPage, ContactPage, ProjectCards, ThemeToggle } from './AcademicProfile';
-import { UrbanClimateTodayCopenhagen, UrbanClimateTodayArticle, UrbanClimateTodayFinanceUpdate, UrbanClimateTodayArchive, UrbanClimateTodayHomeTeaser } from './UrbanClimateToday';
+import { AcademicAbout, CVPage, ContactPage, ProjectCards, ThemeToggle } from './AcademicProfile';
+import { UrbanClimateTodayCopenhagen, UrbanClimateTodayArticle, UrbanClimateTodayFinanceUpdate, UrbanClimateTodayArchive } from './UrbanClimateToday';
 import { getArticleMarkdown, getHeadings, getSeoForRoute, notes, publicationDate, sectionSearchContent, slugify } from './content';
 import type { Note } from './content';
 import EqualLand, { EqualLandCard } from './EqualLand';
@@ -12,15 +12,13 @@ import EqualLand, { EqualLandCard } from './EqualLand';
 const baseUrl = import.meta.env.BASE_URL;
 
 const navigation = [
-  { label: 'Home', route: '/' },
-  { label: 'Research', route: '/research' },
-  { label: 'Notes', route: '/notes' },
-  { label: 'Climate Today', route: '/today' },
-  { label: 'Methods', route: '/methods' },
-  { label: 'About', route: '/about' },
-  { label: 'CV', route: '/cv' },
-  { label: 'Contact', route: '/contact' },
+  { en: 'Research', tr: 'Araştırma', route: '/research' },
+  { en: 'Writing', tr: 'Yazılar', route: '/notes' },
+  { en: 'Population Atlas', tr: 'Nüfus Atlası', route: '/research/equal-people-unequal-land' },
+  { en: 'About', tr: 'Hakkımda', route: '/about' },
 ];
+
+type Language = 'en' | 'tr';
 
 function getBrowserRoute() {
   const hashRoute = window.location.hash.startsWith('#/')
@@ -61,6 +59,13 @@ type AppProps = {
 
 function App({ initialRoute }: AppProps) {
   const route = useRoute(initialRoute);
+  const [language, setLanguage] = useState<Language>('en');
+  useEffect(() => {
+    if (sessionStorage.getItem('site-language') === 'tr') setLanguage('tr');
+  }, []);
+  const tr = language === 'tr';
+  const label = (en: string, turkish: string) => tr ? turkish : en;
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -106,7 +111,7 @@ function App({ initialRoute }: AppProps) {
       }}>
         <div className="header-inner">
           <a className="brand" href={routeHref('/')} aria-label="Kenan Çolak home">
-            <span className="brand-name">Kenan Çolak</span><span className="brand-subtitle">Urban climate and planning</span>
+            <span className="brand-name">Kenan Çolak</span>
           </a>
           <button
             id="menu-toggle"
@@ -116,7 +121,7 @@ function App({ initialRoute }: AppProps) {
             aria-controls="site-navigation"
             onClick={() => setMobileMenuOpen((open) => !open)}
           >
-            {mobileMenuOpen ? 'Close menu' : 'Menu'}
+            {mobileMenuOpen ? label('Close menu', 'Menüyü kapat') : label('Menu', 'Menü')}
           </button>
           <nav
             id="site-navigation"
@@ -126,17 +131,22 @@ function App({ initialRoute }: AppProps) {
             {navigation.map((item) => (
               <a
                 key={item.route}
-                className={isActiveRoute(route, item.route) ? 'active' : ''}
-                aria-current={isActiveRoute(route, item.route) ? 'page' : undefined}
+                className={isNavigationActive(route, item.route) ? 'active' : ''}
+                aria-current={isNavigationActive(route, item.route) ? 'page' : undefined}
                 href={routeHref(item.route)}
                 onClick={() => setMobileMenuOpen(false)}
               >
-                {item.label}
+                {item[language]}
               </a>
             ))}
           </nav>
           <Search />
           <ThemeToggle />
+          <button className="theme-toggle" type="button" lang={tr ? 'en' : 'tr'} onClick={() => {
+            const next = tr ? 'en' : 'tr';
+            sessionStorage.setItem('site-language', next);
+            setLanguage(next);
+          }}>{tr ? 'EN' : 'TR'}</button>
         </div>
       </header>
 
@@ -166,7 +176,7 @@ function App({ initialRoute }: AppProps) {
         ) : route === '/contact' ? (
           <ContactPage />
         ) : route === '/' ? (
-          <HomePage />
+          <HomePage language={language} />
         ) : (
           <NotFoundPage />
         )}
@@ -176,6 +186,7 @@ function App({ initialRoute }: AppProps) {
         <span>© 2026 Kenan Çolak</span>
         <a href={routeHref('/notes')}>Urban Climate Notes · Research & evidence</a>
         <a href={routeHref('/today')}>Urban Climate Today</a>
+        <a href={routeHref('/contact')}>{label('Contact', 'İletişim')}</a>
       </footer>
     </div>
   );
@@ -183,6 +194,11 @@ function App({ initialRoute }: AppProps) {
 
 function isActiveRoute(route: string, href: string) {
   return route === href || (href !== '/' && route.startsWith(`${href}/`));
+}
+
+function isNavigationActive(route: string, href: string) {
+  if (href === '/research' && isActiveRoute(route, '/research/equal-people-unequal-land')) return false;
+  return isActiveRoute(route, href) || (href === '/notes' && isActiveRoute(route, '/today'));
 }
 
 function Search() {
@@ -365,44 +381,40 @@ function Search() {
   );
 }
 
-function HomePage() {
+function HomePage({ language }: { language: Language }) {
+  const tr = language === 'tr';
   return (
-    <>
-      <AcademicHero />
-      <section className="featured-research" aria-labelledby="featured-research-title">
-        <div className="section-topline"><SectionHeading id="featured-research-title">Featured Research</SectionHeading><a className="text-link" href={routeHref('/research')}>All research →</a></div>
-        <ProjectCards headingLevel={3} />
-      </section>
-
-      <section aria-labelledby="latest-title">
-        <SectionHeading id="latest-title">Recent Research Notes</SectionHeading>
-        <div className="notes-grid">
-          {[...notes].sort((a, b) => publicationDate(b).localeCompare(publicationDate(a))).map((note) => <NoteCard key={note.slug} note={note} />)}
+    <div className="editorial-home" lang={language}>
+      <section className="editorial-hero">
+        <div>
+          <h1>Kenan Çolak</h1>
+          <p className="editorial-subtitle">{tr ? 'Kentsel iklim ve planlama' : 'Urban climate and planning'}</p>
+          <p className="editorial-intro">{tr
+            ? 'Kentlerin nasıl değiştiğini ve bu değişimin yüzey sıcaklığına nasıl yansıdığını inceliyorum.'
+            : 'I study how cities change and how those changes affect land surface temperature.'}</p>
+          <a className="primary-action" href={routeHref('/research')}>{tr ? 'Araştırmalarım' : 'Explore my research'}</a>
+          <a className="editorial-cv" href={routeHref('/cv')}>CV</a>
         </div>
+        <figure>
+          <a href={`${baseUrl}atlas/antalya-surface-temperature-2026.webp`}>
+            <img src={`${baseUrl}atlas/antalya-surface-temperature-2026.webp`} width="1200" height="738"
+              alt={tr ? 'Antalya kent merkezi ve çevresinin Landsat yüzey sıcaklığı haritası' : 'Landsat land surface temperature map of central Antalya and surroundings'} />
+          </a>
+          <div className="editorial-scale" aria-hidden="true" />
+          <figcaption>{tr ? 'Antalya · 13 Ağustos 2026' : 'Antalya · 13 August 2026'} · Landsat 9 · 35–55 °C</figcaption>
+        </figure>
       </section>
-
-      <UrbanClimateTodayHomeTeaser />
-
-      <aside className="question-panel">
-        <p className="eyebrow">A question behind the project</p>
-        <p>How can climate evidence help us understand, design and plan better cities?</p>
-      </aside>
-
-      <section aria-labelledby="explore-title" className="explore-section">
-        <SectionHeading id="explore-title">Explore</SectionHeading>
-        <div className="explore-grid">
-          <ExploreCard title="Cities" href={routeHref('/notes')}>
-            Urban climate stories told through real places, observations and long-term change.
-          </ExploreCard>
-          <ExploreCard title="Methods" href={routeHref('/methods')}>
-            How satellites, meteorological observations, GIS and spatial analysis help us measure urban climate.
-          </ExploreCard>
-          <ExploreCard title="Research" href={routeHref('/research')}>
-            Current research on urban morphology, surface urban heat, remote sensing and climate-responsive planning.
-          </ExploreCard>
-        </div>
+      <section className="editorial-updates" aria-label={tr ? 'Yazılar' : 'Writing'}>
+        <article>
+          <p>{tr ? 'Son haber' : 'Latest news'}</p>
+          <h2><a href={routeHref('/today/copenhagen-climate-adaptation-housing-costs')}>{tr ? 'Kopenhag’da iklim uyumunun konut maliyeti' : 'Copenhagen: The Cost of Living in a Safer City'}</a></h2>
+        </article>
+        <article>
+          <p>{tr ? 'Okuma notları' : 'Reading notes'}</p>
+          <h2><a href={routeHref('/notes')}>{tr ? 'Kentsel İklim Notları' : 'Urban Climate Notes'}</a></h2>
+        </article>
       </section>
-    </>
+    </div>
   );
 }
 
@@ -410,10 +422,11 @@ function NotesPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Field notes"
+        eyebrow="Writing"
         title="Published Notes"
         description="Cities, data and scientific literature as ways to understand how climate change is experienced in the places where we live."
       />
+      <p><a className="text-link" href={routeHref('/today')}>Urban Climate Today archive</a></p>
       <div className="notes-grid notes-grid-list">
         {notes.map((note) => <NoteCard key={note.slug} note={note} />)}
       </div>
@@ -623,17 +636,5 @@ function PageIntro({ eyebrow, title, description }: { eyebrow: string; title: st
   );
 }
 
-function SectionHeading({ id, children }: { id: string; children: string }) {
-  return <h2 id={id} className="section-heading">{children}</h2>;
-}
-
-function ExploreCard({ title, href, children }: { title: string; href: string; children: string }) {
-  return (
-    <a className="explore-card" href={href}>
-      <h3>{title} <span aria-hidden="true">→</span></h3>
-      <p>{children}</p>
-    </a>
-  );
-}
 
 export default App;
