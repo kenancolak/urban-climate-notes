@@ -4,7 +4,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import logo from '../images/urban-climate-notes-logo.jpg';
 import { AcademicAbout, CVPage, ContactPage, ProjectCards, ThemeToggle } from './AcademicProfile';
-import { UrbanClimateTodayCopenhagen, UrbanClimateTodayArticle, UrbanClimateTodayFinanceUpdate, UrbanClimateTodayArchive } from './UrbanClimateToday';
+import { UrbanClimateTodayAustin, UrbanClimateTodayCopenhagen, UrbanClimateTodayArticle, UrbanClimateTodayFinanceUpdate, UrbanClimateTodayArchive } from './UrbanClimateToday';
 import { getArticleMarkdown, getHeadings, getSeoForRoute, notes, publicationDate, sectionSearchContent, slugify } from './content';
 import type { Note } from './content';
 import EqualLand, { EqualLandCard } from './EqualLand';
@@ -155,6 +155,8 @@ function App({ initialRoute }: AppProps) {
           <ArticlePage note={article} />
         ) : route === '/notes' ? (
           <NotesPage />
+        ) : route === '/today/austin-reflective-pavements' ? (
+          <UrbanClimateTodayAustin />
         ) : route === '/today/copenhagen-climate-adaptation-housing-costs' ? (
           <UrbanClimateTodayCopenhagen />
         ) : route === '/today/cop31-adaptation-finance-negotiations' ? (
@@ -407,7 +409,7 @@ function HomePage({ language }: { language: Language }) {
       <section className="editorial-updates" aria-label={tr ? 'Yazılar' : 'Writing'}>
         <article>
           <p>{tr ? 'Son haber' : 'Latest news'}</p>
-          <h2><a href={routeHref('/today/copenhagen-climate-adaptation-housing-costs')}>{tr ? 'Kopenhag’da iklim uyumunun konut maliyeti' : 'Copenhagen: The Cost of Living in a Safer City'}</a></h2>
+          <h2><a href={routeHref('/today/austin-reflective-pavements')}>{tr ? 'Sokakları mı, insanları mı serinletiyoruz?' : 'Are We Cooling Streets or People?'}</a></h2>
         </article>
         <article>
           <p>{tr ? 'Okuma notları' : 'Reading notes'}</p>
