@@ -63,13 +63,13 @@ export function UrbanClimateTodayHomeTeaser() {
     <section className="uct-home" aria-labelledby="uct-home-heading">
       <div>
         <p className="eyebrow">New editorial series · Urban Climate Today</p>
-        <h2 id="uct-home-heading">Copenhagen: The Cost of Living in a Safer City</h2>
-        <p>A Copenhagen housing study examines how climate adaptation and sewer infrastructure costs could affect rents, raising questions about urban density, housing affordability and climate justice.</p>
-        <a className="text-link" href="/today/copenhagen-climate-adaptation-housing-costs/">Read the analysis <span aria-hidden="true">→</span></a>
+        <h2 id="uct-home-heading">Are We Cooling Streets or People?</h2>
+        <p>Austin’s reflective pavement trial raises questions about surface temperature, pedestrian comfort and how cities measure climate adaptation.</p>
+        <a className="text-link" href="/today/austin-reflective-pavements/">Read the analysis <span aria-hidden="true">→</span></a>
       </div>
       <div className="uct-home-index" aria-hidden="true">
-        <span>25</span>
-        <small>November<br />2026</small>
+        <span>02</span>
+        <small>December<br />2026</small>
       </div>
     </section>
   );
@@ -83,7 +83,8 @@ export function UrbanClimateTodayArchive() {
         <h1>Urban Climate Today<span className="uct-period">.</span></h1>
         <p>Developments in cities and climate, examined through the evidence behind the headlines. A record of what has been announced, what can be measured, and what remains unanswered.</p>
       </header>
-      <div className="uct-archive-rule"><span>Latest analysis</span><span>03 articles</span></div>
+      <div className="uct-archive-rule"><span>Latest analysis</span><span>04 articles</span></div>
+      <article className="uct-feature"><a href="/today/austin-reflective-pavements/" className="uct-feature-link"><div className="uct-feature-meta"><time dateTime="2026-12-02">2 December 2026</time><span>Austin, Texas, USA</span><span>Urban heat &amp; evidence</span></div><h2>Are We Cooling Streets or People?</h2><p>Austin’s reflective pavement trial raises questions about surface temperature, pedestrian comfort and how cities measure climate adaptation.</p><span className="uct-read">Read analysis ↗</span></a></article>
       <article className="uct-feature"><a href="/today/copenhagen-climate-adaptation-housing-costs/" className="uct-feature-link"><div className="uct-feature-meta"><time dateTime="2026-11-25">25 November 2026</time><span>Copenhagen, Denmark</span><span>Climate adaptation &amp; justice</span></div><h2>Copenhagen: The Cost of Living in a Safer City</h2><p>A Copenhagen housing study examines how climate adaptation and sewer infrastructure costs could affect rents, raising questions about urban density, housing affordability and climate justice.</p><span className="uct-read">Read analysis ↗</span></a></article>
       <article className="uct-feature"><a href="/today/cop31-adaptation-finance-negotiations/" className="uct-feature-link"><div className="uct-feature-meta"><time dateTime="2026-11-21">21 November 2026</time><span>Antalya, Türkiye</span><span>Climate policy &amp; finance</span></div><h2>COP31 in Antalya: Climate Finance Is Back on the Negotiating Table</h2><p>The revised negotiating text removed a proposed adaptation finance benchmark. What could this mean for cities seeking to turn evidence into action?</p><span className="uct-read">Read analysis ↗</span></a></article><article className="uct-feature">
         <a href={articlePath} className="uct-feature-link">
@@ -223,6 +224,55 @@ export function UrbanClimateTodayCopenhagen() {
           <li><a href="/today/cop31-adaptation-finance-negotiations/">COP31 in Antalya: Climate Finance Is Back on the Negotiating Table</a></li>
         </ul>
       </section>
+      <div className="uct-end"><a href="/today/">← Back to Urban Climate Today</a></div>
+    </article>
+  );
+}
+
+export function UrbanClimateTodayAustin() {
+  return (
+    <article className="uct-article">
+      <a className="back-link" href="/today/">← Urban Climate Today</a>
+      <header className="uct-article-header">
+        <p className="eyebrow">Urban Climate Today · Urban heat &amp; evidence</p>
+        <h1>Are We Cooling Streets or People?</h1>
+        <p className="uct-deck">Austin’s reflective pavement trial raises questions about surface temperature, pedestrian comfort and how cities measure climate adaptation.</p>
+        <div className="uct-byline"><span>Kenan Çolak</span><time dateTime="2026-12-02">2 December 2026</time><span>Austin, Texas, USA</span></div>
+      </header>
+      <div className="uct-article-grid">
+        <aside className="uct-aside">
+          <p className="uct-aside-label">In this analysis</p>
+          <a href="#perception">People reported feeling cooler</a>
+          <a href="#measurement">Measuring success</a>
+          <a href="#antalya">What about Antalya?</a>
+          <a href="#research">A note for my own research</a>
+        </aside>
+        <div className="uct-copy">
+          <p className="uct-lead">In the summer of 2024, the City of Austin applied a reflective coating to 10.3 lane-kilometres of residential roads. In their study published in <em>PNAS Nexus</em> on 1 December 2026, Trevor Brooks and his colleagues found that the coated pavement was 3.33°C cooler than conventional asphalt during the hottest part of the day. Air temperatures at pedestrian height, however, were about 0.25°C higher, a difference close to the accuracy limits of the sensors.</p>
+          <p>In my work on urban heat islands, I often have to explain the difference between surface temperature and air temperature. The Austin study offers a good example of how these two measurements can tell different stories about the same street.</p>
+          <p>A reflective coating reduces the amount of solar energy absorbed by the pavement, but some of that reflected energy reaches surrounding building façades and people walking nearby. On a street with little or no shade, cooler asphalt does not necessarily make the walk more comfortable.</p>
+          <h2 id="perception">People reported feeling cooler</h2>
+          <p>What interested me most about this study was not the temperature measurements themselves, but what the neighbourhood residents had to say.</p>
+          <p>Among the residents surveyed, 76.5% reported feeling cooler following the installation. The researchers also conducted a walking experiment with 26 participants who were not told which type of pavement they were walking on. After accounting for differences in air temperature, participants reported greater thermal comfort on reflective pavement.</p>
+          <p>The authors suggest that a placebo-like effect might partly explain these findings. An experiment involving 26 people is hardly enough to establish that, and the researchers acknowledge other possible explanations. Still, I find it interesting that our expectations of a climate adaptation project might influence how we experience it.</p>
+          <h2 id="measurement">How should cities measure whether it worked?</h2>
+          <p>Imagine a city comparing thermal satellite images taken before and after resurfacing its roads. Surface temperatures have fallen by three degrees. That result would probably appear in the city's annual report as evidence of a successful climate adaptation project. If reducing surface temperatures was the objective, there is nothing wrong with that.</p>
+          <p>But if the investment was intended to make public spaces more comfortable during summer, I'd want to know what changed on the sidewalk.</p>
+          <p>I use satellite imagery extensively in my own research. It helps me understand which parts of a city have hotter surfaces and how those patterns relate to land cover. Understanding what someone experiences while walking through those areas requires additional measurements. Even on the same street, one sidewalk can be in shade while the other is in full sun.</p>
+          <p>For projects on streets with substantial pedestrian activity, I'd like to see field measurements taken both before and after the work. Alongside air temperature, measuring mean radiant temperature would help us account for the shortwave and longwave radiation people receive from the sun and their surroundings.</p>
+          <h2 id="antalya">What if we used the same coating in Antalya?</h2>
+          <p>Reading the Austin study, I thought of the narrow streets of Kaleiçi, the wide boulevards of Konyaaltı and the newer residential developments in northern Antalya. I suspect the same pavement coating would perform quite differently in each of these areas.</p>
+          <p>Building heights, street orientation and the position of trees determine how long a sidewalk remains shaded throughout the day. On some streets, these conditions might matter more than the pavement material itself.</p>
+          <p>If I were planning such an investment, I'd start by identifying which sidewalks remain exposed to direct sunlight during the hottest hours. On one street, protecting existing trees might be a better use of the budget. On another, a relatively small intervention that provides shade along the sidewalk might make more sense.</p>
+          <p>I'd decide where to use reflective pavement based on the characteristics of each street and the particular problem we are trying to solve there.</p>
+          <h2 id="research">A note for my own research</h2>
+          <p>Another finding caught my attention for a different reason. A thermal image taken just hours after the coating was applied showed a surface temperature difference of 18.33°C between fresh reflective pavement and newly laid conventional asphalt. The researchers noted that this contrast diminished rapidly as the coating aged.</p>
+          <p>When comparing satellite images from different years, we pay considerable attention to changes in buildings and vegetation. I wonder how often we account for changes in pavement materials and their age.</p>
+          <p>Every building in a neighbourhood could remain unchanged for ten years, while all its roads might be resurfaced in a single summer. Depending on the classification method we use, that change might not even appear in our land cover maps.</p>
+          <p>It's something I'll be paying closer attention to in my future research, particularly in areas where surface temperatures have changed despite an apparently stable urban fabric.</p>
+        </div>
+      </div>
+      <section className="uct-sources"><h2>Reference</h2><p>Brooks, T., et al. (2026). <em>Evaluating Surface Temperature, Air Temperatures, and a Possible Placebo Effect in Reflective Pavements for Heat Mitigation.</em> PNAS Nexus. <a href="https://doi.org/10.1093/pnasnexus/pgag421">Read the full study</a>.</p></section>
       <div className="uct-end"><a href="/today/">← Back to Urban Climate Today</a></div>
     </article>
   );
