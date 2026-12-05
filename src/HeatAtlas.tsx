@@ -5,6 +5,8 @@ import ukMap from '../images/heat-atlas/united-kingdom-2026.webp';
 import uk from '../projects/so-where-is-it-hot/united-kingdom.md?raw';
 import germanyMap from '../images/heat-atlas/germany-2026.webp';
 import germany from '../projects/so-where-is-it-hot/germany.md?raw';
+import netherlandsMap from '../images/heat-atlas/netherlands-2026.webp';
+import netherlands from '../projects/so-where-is-it-hot/netherlands.md?raw';
 
 const root = import.meta.env.BASE_URL + 'research/so-where-is-it-hot/';
 export const heatAtlasTitle = 'So, Where Is It Hot?';
@@ -14,7 +16,7 @@ export function HeatAtlasCard() {
     <article className="atlas-card atlas-card-research">
       <div className="atlas-card-copy">
         <h2><a href={root}>{heatAtlasTitle}</a></h2>
-        <p>Where does extreme heat recur, and where are hot days becoming more frequent? Explore the country maps for Spain, the United Kingdom and Germany.</p>
+        <p>Where does extreme heat recur, and where are hot days becoming more frequent? Explore the country maps for Spain, the United Kingdom, Germany and the Netherlands.</p>
         <a className="text-link" href={root}>Explore the atlas <span aria-hidden="true">→</span></a>
       </div>
       <img className="atlas-card-map" src={map} width={2400} height={2400} loading="lazy"
@@ -53,6 +55,16 @@ const countries = [
     map: germanyMap,
     story: germany,
     summary: 'The area-weighted count rose by 3.77 days above 35 °C. The highest count was 21 days near Karlsruhe, while the largest increase was farther south along the Upper Rhine.',
+  },
+  {
+    slug: 'netherlands',
+    name: 'Netherlands',
+    year: 2026,
+    title: 'Netherlands: Days Above 35 °C',
+    description: 'Days above 35 °C in the European Netherlands in 2026 compared with the 1991–2020 average.',
+    map: netherlandsMap,
+    story: netherlands,
+    summary: 'A grid cell on the Limburg border recorded six days above 35 °C, against a historical average of half a day. The area-weighted increase across the European Netherlands was 0.46 days.',
   },
 ];
 
