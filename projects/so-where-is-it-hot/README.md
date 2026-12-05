@@ -4,4 +4,5 @@ A climate atlas of extreme heat and population exposure. Country pages compare t
 
 - [Spain · 2026](spain.md)
 - [United Kingdom · 2026](united-kingdom.md)
+- [Germany · 2026](germany.md)
 - Website route: `/research/so-where-is-it-hot/`

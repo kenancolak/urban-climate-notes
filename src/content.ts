@@ -231,6 +231,12 @@ export const sectionSearchContent = [
     content: 'United Kingdom UK Britain England 2026 heat atlas 35 degrees population exposure NASA POWER',
   },
   {
+    title: 'Germany: Days Above 35 °C',
+    href: '/research/so-where-is-it-hot/germany',
+    description: 'Days above 35 °C in Germany in 2026, compared with the 1991–2020 average.',
+    content: 'Germany Deutschland 2026 heat atlas 35 degrees hot days population exposure NASA POWER',
+  },
+  {
     title: 'Equal People, Unequal Land',
     href: '/research/equal-people-unequal-land',
     description: 'A population atlas with four equal-population sectors per country. Read the method and explore seven European countries.',
