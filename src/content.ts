@@ -207,6 +207,12 @@ export const sectionSearchContent = [
       'Satellite-derived land surface temperature measures the thermal state of the Earth surface and is not the same as air temperature. Meteorological observations measure atmospheric conditions close to the surface and are essential for human thermal exposure. Urban heat island describes the temperature difference between urban environments and less urbanized surroundings. Remote sensing sources include Landsat, Sentinel-2, MODIS and ECOSTRESS. Google Earth Engine processes large satellite archives. Urban form influences solar exposure, shading, ventilation, heat storage, surface properties and vegetation. Long-term comparisons require stable, comparable areas.',
   },
   {
+    title: 'Atlases',
+    href: '/atlases',
+    description: 'Explore country maps of population geography and extreme heat.',
+    content: 'Equal People, Unequal Land population atlas and So, Where Is It Hot? climate atlas',
+  },
+  {
     title: 'So, Where Is It Hot?',
     href: '/research/so-where-is-it-hot',
     description: 'A climate atlas of extreme heat and population exposure.',

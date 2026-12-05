@@ -15,7 +15,7 @@ const baseUrl = import.meta.env.BASE_URL;
 const navigation = [
   { en: 'Research', tr: 'Araştırma', route: '/research' },
   { en: 'Writing', tr: 'Yazılar', route: '/notes' },
-  { en: 'Population Atlas', tr: 'Nüfus Atlası', route: '/research/equal-people-unequal-land' },
+  { en: 'Atlases', tr: 'Atlaslar', route: '/atlases' },
   { en: 'About', tr: 'Hakkımda', route: '/about' },
 ];
 
@@ -168,6 +168,8 @@ function App({ initialRoute }: AppProps) {
           <UrbanClimateTodayArchive />
         ) : route === '/methods' ? (
           <MethodsPage />
+        ) : route === '/atlases' ? (
+          <AtlasesPage />
         ) : route === '/research/equal-people-unequal-land' ? (
           <EqualLand />
         ) : route === '/research/so-where-is-it-hot' ? (
@@ -204,7 +206,10 @@ function isActiveRoute(route: string, href: string) {
 }
 
 function isNavigationActive(route: string, href: string) {
-  if (href === '/research' && isActiveRoute(route, '/research/equal-people-unequal-land')) return false;
+  const isAtlasProject = isActiveRoute(route, '/research/equal-people-unequal-land')
+    || isActiveRoute(route, '/research/so-where-is-it-hot');
+  if (isAtlasProject && href === '/atlases') return true;
+  if (isAtlasProject && href === '/research') return false;
   return isActiveRoute(route, href) || (href === '/notes' && isActiveRoute(route, '/today'));
 }
 
@@ -615,6 +620,16 @@ function MethodsPage() {
         <p>Urban form can influence solar exposure, shading, ventilation, heat storage, surface properties and vegetation availability.</p>
 
       </div>
+    </>
+  );
+}
+
+function AtlasesPage() {
+  return (
+    <>
+      <PageIntro eyebrow="Research projects" title="Atlases" description="Explore country maps of population geography and extreme heat." />
+      <EqualLandCard />
+      <HeatAtlasCard />
     </>
   );
 }
