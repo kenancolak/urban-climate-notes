@@ -19,37 +19,80 @@ export function HeatAtlasCard() {
   );
 }
 
-export default function HeatAtlas({ country }: { country?: 'spain' }) {
-  if (country === 'spain') {
+const countries = [
+  {
+    slug: 'spain',
+    name: 'Spain',
+    year: 2026,
+    title: 'Spain’s Days Above 35 °C',
+    description: 'Where hot days were most frequent in 2026, and where they rose the most above the local average.',
+    map,
+    story: spain,
+    summary: 'Spain averaged 21.8 more days above 35 °C than in 1991–2020, weighted by area. The largest increase occurred in a different place from the highest hot-day count.',
+  },
+];
+
+export default function HeatAtlas({ country }: { country?: string }) {
+  const entry = countries.find(({ slug }) => slug === country);
+  if (entry) {
     return (
       <article className="prose-page equal-land" lang="en">
         <header className="page-intro">
           <p className="eyebrow"><a href={root}>{heatAtlasTitle}</a></p>
-          <h1>Spain’s Days Above 35 °C</h1>
-          <p>Where hot days were most frequent in 2026, and where they rose the most above the local average.</p>
+          <h1>{entry.title}</h1>
+          <p>{entry.description}</p>
         </header>
         <figure className="heat-atlas-map">
-          <a href={map} aria-label="Open the full-size Spain heat atlas map">
-            <img src={map} width={2400} height={2400}
-              alt="Spain’s days above 35 °C in 2026, the 1991–2020 average, and the difference overlaid with residential population" />
+          <a href={entry.map} aria-label={`Open the full-size ${entry.name} heat map`}>
+            <img src={entry.map} width={2400} height={2400}
+              alt={`${entry.name}’s days above 35 °C in ${entry.year}, the 1991–2020 average, and the difference with residential population`} />
           </a>
-          <figcaption>1 January–2 December in every year. The third panel shows 2026 minus the local historical average.</figcaption>
+          <figcaption>1 January–2 December in every year. The third panel shows the difference from the local historical average.</figcaption>
         </figure>
-        <ReactMarkdown>{spain}</ReactMarkdown>
+        <ReactMarkdown>{entry.story}</ReactMarkdown>
       </article>
     );
   }
 
   return (
-    <section className="prose-page equal-land" lang="en">
+    <article className="prose-page equal-land" lang="en">
       <header className="page-intro">
         <p className="eyebrow">Research project · Climate atlas</p>
         <h1>{heatAtlasTitle}</h1>
-        <p>A climate atlas of extreme heat and population exposure.</p>
+        <p>Where is extreme heat frequent, and where are hot days becoming more common?</p>
       </header>
-      <p>Each country map compares the number of days above 35 °C with the 1991–2020 average for the same dates. A third panel shows where hot days became more or less frequent and where people live.</p>
-      <h2>Country maps</h2>
-      <ul><li><a href={root + 'spain/'}>Spain · 2026</a></li></ul>
-    </section>
+      <p><a href="#method">Method</a> · <a href="#countries">Country maps</a></p>
+
+      <section aria-labelledby="method">
+        <h2 id="method">How the atlas is made</h2>
+        <ol>
+          <li><strong>Count hot days.</strong> Each day is counted when the <a href="https://power.larc.nasa.gov/docs/services/api/temporal/daily/">NASA POWER</a> daily maximum 2 m air temperature is above 35 °C. The temperature grid is 0.5° × 0.625° and days use UTC.</li>
+          <li><strong>Calculate the local baseline.</strong> For each cell, average its hot-day counts from 1991 to 2020. Each year uses the same calendar dates as the comparison year, excluding 29 February.</li>
+          <li><strong>Map the difference.</strong> Subtract the historical average from the comparison-year count. The first two maps use the same colour scale. On the third map, orange indicates more hot days and blue indicates fewer.</li>
+          <li><strong>Add population.</strong> The dots on the difference map show <a href="https://human-settlement.emergency.copernicus.eu/downloadWizard.php">GHSL 2025 residential population</a>. Larger dots indicate more residents. Country summaries are area-weighted using the mapped boundary.</li>
+        </ol>
+        <p>The 35 °C threshold is shared across countries. The maps use gridded air-temperature estimates and show where hot days overlap with residential population. Local heat vulnerability also depends on factors such as health, housing and access to cooling.</p>
+      </section>
+
+      <section aria-labelledby="countries">
+        <h2 id="countries">Country maps</h2>
+        <nav aria-label="Country maps" className="equal-land-country-links">
+          {countries.map(({ slug, name }) => <a key={slug} href={`#${slug}`}>{name}</a>)}
+        </nav>
+        {countries.map(({ slug, name, year, map, summary }) => (
+          <section key={slug} aria-labelledby={slug}>
+            <h3 id={slug}>{name} · {year}</h3>
+            <p>{summary}</p>
+            <figure className="heat-atlas-map">
+              <a href={root + slug + '/'} aria-label={`Read the ${name} analysis`}>
+                <img src={map} width={2400} height={2400} loading="lazy"
+                  alt={`Three maps comparing ${name}’s days above 35 °C with its historical average`} />
+              </a>
+            </figure>
+            <p><a className="text-link" href={root + slug + '/'}>Read the {name} analysis <span aria-hidden="true">→</span></a></p>
+          </section>
+        ))}
+      </section>
+    </article>
   );
 }
