@@ -8,6 +8,7 @@ import { UrbanClimateTodayAustin, UrbanClimateTodayCopenhagen, UrbanClimateToday
 import { getArticleMarkdown, getHeadings, getSeoForRoute, notes, publicationDate, sectionSearchContent, slugify } from './content';
 import type { Note } from './content';
 import EqualLand, { EqualLandCard } from './EqualLand';
+import HeatAtlas, { HeatAtlasCard } from './HeatAtlas';
 
 const baseUrl = import.meta.env.BASE_URL;
 
@@ -169,6 +170,10 @@ function App({ initialRoute }: AppProps) {
           <MethodsPage />
         ) : route === '/research/equal-people-unequal-land' ? (
           <EqualLand />
+        ) : route === '/research/so-where-is-it-hot' ? (
+          <HeatAtlas />
+        ) : route === '/research/so-where-is-it-hot/spain' ? (
+          <HeatAtlas country="spain" />
         ) : route === '/research' ? (
           <ResearchPage />
         ) : route === '/about' ? (
@@ -615,7 +620,7 @@ function MethodsPage() {
 }
 
 function ResearchPage() {
-  return <><PageIntro eyebrow="Research projects" title="Research" description="Urban climate, urban form and population geography." /><EqualLandCard /><ProjectCards /><section className="prose-page" aria-labelledby="research-areas"><h2 id="research-areas">Research areas</h2><ul>{['Urban Climate', 'Urban Morphology', 'Remote Sensing', 'GIS and Spatial Analysis', 'Climate-Responsive Planning'].map(area => <li key={area}>{area}</li>)}</ul></section></>;
+  return <><PageIntro eyebrow="Research projects" title="Research" description="Urban climate, urban form and population geography." /><EqualLandCard /><HeatAtlasCard /><ProjectCards /><section className="prose-page" aria-labelledby="research-areas"><h2 id="research-areas">Research areas</h2><ul>{['Urban Climate', 'Urban Morphology', 'Remote Sensing', 'GIS and Spatial Analysis', 'Climate-Responsive Planning'].map(area => <li key={area}>{area}</li>)}</ul></section></>;
 }
 
 function NotFoundPage() {

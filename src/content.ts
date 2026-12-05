@@ -207,6 +207,18 @@ export const sectionSearchContent = [
       'Satellite-derived land surface temperature measures the thermal state of the Earth surface and is not the same as air temperature. Meteorological observations measure atmospheric conditions close to the surface and are essential for human thermal exposure. Urban heat island describes the temperature difference between urban environments and less urbanized surroundings. Remote sensing sources include Landsat, Sentinel-2, MODIS and ECOSTRESS. Google Earth Engine processes large satellite archives. Urban form influences solar exposure, shading, ventilation, heat storage, surface properties and vegetation. Long-term comparisons require stable, comparable areas.',
   },
   {
+    title: 'So, Where Is It Hot?',
+    href: '/research/so-where-is-it-hot',
+    description: 'A climate atlas of extreme heat and population exposure.',
+    content: 'Extreme heat atlas hot days 35 degrees population exposure climate normals 1991–2020 maps',
+  },
+  {
+    title: 'Spain’s Days Above 35 °C',
+    href: '/research/so-where-is-it-hot/spain',
+    description: 'Where hot days were most frequent in Spain in 2026 and where they rose the most above the 1991–2020 average.',
+    content: 'Spain heat atlas 2026 35 degrees daily maximum temperature Seville population GHSL NASA POWER',
+  },
+  {
     title: 'Equal People, Unequal Land',
     href: '/research/equal-people-unequal-land',
     description: 'A population atlas with four equal-population sectors per country. Read the method and explore seven European countries.',
