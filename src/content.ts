@@ -225,6 +225,12 @@ export const sectionSearchContent = [
     content: 'Spain heat atlas 2026 35 degrees daily maximum temperature Seville population GHSL NASA POWER',
   },
   {
+    title: 'United Kingdom: Days Above 35 °C',
+    href: '/research/so-where-is-it-hot/united-kingdom',
+    description: 'Days above 35 °C in the United Kingdom in 2026, compared with the 1991–2020 average.',
+    content: 'United Kingdom UK Britain England 2026 heat atlas 35 degrees population exposure NASA POWER',
+  },
+  {
     title: 'Equal People, Unequal Land',
     href: '/research/equal-people-unequal-land',
     description: 'A population atlas with four equal-population sectors per country. Read the method and explore seven European countries.',

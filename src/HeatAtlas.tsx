@@ -1,6 +1,8 @@
 import ReactMarkdown from 'react-markdown';
 import map from '../images/heat-atlas/spain-2026.webp';
 import spain from '../projects/so-where-is-it-hot/spain.md?raw';
+import ukMap from '../images/heat-atlas/united-kingdom-2026.webp';
+import uk from '../projects/so-where-is-it-hot/united-kingdom.md?raw';
 
 const root = import.meta.env.BASE_URL + 'research/so-where-is-it-hot/';
 export const heatAtlasTitle = 'So, Where Is It Hot?';
@@ -10,7 +12,7 @@ export function HeatAtlasCard() {
     <article className="atlas-card atlas-card-research">
       <div className="atlas-card-copy">
         <h2><a href={root}>{heatAtlasTitle}</a></h2>
-        <p>Where does extreme heat recur, and where are hot days becoming more frequent? Explore the first country map, Spain.</p>
+        <p>Where does extreme heat recur, and where are hot days becoming more frequent? Explore the country maps for Spain and the United Kingdom.</p>
         <a className="text-link" href={root}>Explore the atlas <span aria-hidden="true">→</span></a>
       </div>
       <img className="atlas-card-map" src={map} width={2400} height={2400} loading="lazy"
@@ -29,6 +31,16 @@ const countries = [
     map,
     story: spain,
     summary: 'Spain averaged 21.8 more days above 35 °C than in 1991–2020, weighted by area. The largest increase occurred in a different place from the highest hot-day count.',
+  },
+  {
+    slug: 'united-kingdom',
+    name: 'United Kingdom',
+    year: 2026,
+    title: 'United Kingdom: Days Above 35 °C',
+    description: 'Two grid cells in southern England recorded two days above 35 °C, the highest count in the UK map.',
+    map: ukMap,
+    story: uk,
+    summary: 'Days above 35 °C were confined to southern England. The highest count was two days, and the area-weighted increase across the UK was 0.14 days.',
   },
 ];
 
