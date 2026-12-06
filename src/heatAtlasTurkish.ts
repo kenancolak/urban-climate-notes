@@ -1,6 +1,14 @@
 export const heatAtlasTurkishTitle = 'Tamam da neresi sıcak?';
 
 export const heatAtlasTurkishCountries: Record<string, { name: string; summary: string; markers: [string, string] }> = {
+  turkiye: {
+    name: 'Türkiye',
+    summary: 'Türkiye’de alan ağırlıklı sıcak gün sayısı 15,61’den 14,73’e düştü. 35 °C’nin en sık aşıldığı hücre Şırnak’ın Silopi ilçesinde, geçmiş ortalamaya göre en büyük artış ise Edirne’nin Meriç ilçesinde görüldü. Batı Trakya’da ve Ege’nin bazı kesimlerinde artış vardı. İç Anadolu’nun bazı kesimlerinde ve güneydoğu sınırı boyunca yer yer geçmiş ortalamadan daha az sıcak gün görüldü.',
+    markers: [
+      'Edirne’nin Meriç ilçesindeki Rahmanca yakınında geçmiş ortalama 23,1 gündü. 2026’da 44 güne çıktı (+20,9 gün).',
+      'Şırnak’ın Silopi ilçesindeki Ortaköy yakınında 110 günle Türkiye’nin en yüksek sayısı görüldü. Aynı hücrenin geçmiş ortalaması 118,9 gündü.',
+    ],
+  },
   france: {
     name: 'Fransa',
     summary: 'Korsika dâhil metropoliten Fransa’da alan ağırlıklı sıcak gün sayısı 1,88’den 23,45’e çıktı. Geçmişte daha sınırlı bir alanda görülen 35 °C üzeri günler, 2026’da ana karanın daha geniş bir bölümüne yayıldı.',

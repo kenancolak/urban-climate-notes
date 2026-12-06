@@ -1,5 +1,7 @@
 import ReactMarkdown from 'react-markdown';
 import { heatAtlasTurkishCountries, heatAtlasTurkishMethod, heatAtlasTurkishTitle } from './heatAtlasTurkish';
+import turkiyeMap from '../images/heat-atlas/turkiye-2026.webp';
+import turkiye from '../projects/so-where-is-it-hot/turkiye.md?raw';
 import map from '../images/heat-atlas/spain-2026.webp';
 import spain from '../projects/so-where-is-it-hot/spain.md?raw';
 import ukMap from '../images/heat-atlas/united-kingdom-2026.webp';
@@ -31,13 +33,23 @@ export function HeatAtlasCard({ language = 'en' }: { language?: AtlasLanguage })
         <p>{tr ? 'Aşırı sıcaklar nerede sık görülüyor? Sıcak günler nerede artıyor? Ülke haritalarını geçmiş ortalamalarıyla birlikte incele.' : 'Where does extreme heat recur, and where are hot days becoming more frequent? Explore the country maps and their historical baselines.'}</p>
         <a className="text-link" href={root}>{tr ? 'Atlası incele' : 'Explore the atlas'} <span aria-hidden="true">→</span></a>
       </div>
-      <img className="atlas-card-map" src={map} width={2400} height={2400} loading="lazy"
-        alt={tr ? 'İspanya’da 2026 sıcak gün sayısını 1991–2020 ortalamasıyla karşılaştıran üç panel' : 'Three maps of Spain comparing hot days in 2026 with the 1991–2020 average'} />
+      <img className="atlas-card-map" src={turkiyeMap} width={2400} height={2400} loading="lazy"
+        alt={tr ? 'Türkiye’de 2026 sıcak gün sayısını 1991–2020 ortalamasıyla karşılaştıran üç panel' : 'Three maps of Türkiye comparing hot days in 2026 with the 1991–2020 average'} />
     </article>
   );
 }
 
 const countries = [
+  {
+    slug: 'turkiye',
+    name: 'Türkiye',
+    year: 2026,
+    title: 'Türkiye: Days Above 35 °C',
+    description: 'Days above 35 °C in Türkiye in 2026 compared with the 1991–2020 average.',
+    map: turkiyeMap,
+    story: turkiye,
+    summary: 'The cell near Ortaköy in Silopi recorded 110 days above 35 °C, the highest count in Türkiye, even though its historical average was 118.9. The largest increase was at the other end of the country, near Rahmanca in Edirne (+20.9 days). The area-weighted national count fell from 15.61 to 14.73 days.',
+  },
   {
     slug: 'france',
     name: 'France',
@@ -135,6 +147,7 @@ export default function HeatAtlas({ country, language }: { country?: string; lan
             <p>{translation.summary}</p>
             <p><strong>1 · En büyük artış.</strong> {translation.markers[0]}</p>
             <p><strong>2 · En fazla sıcak gün.</strong> {translation.markers[1]}</p>
+            {entry.slug === 'turkiye' && <p>Her iki işaret de ülke sınırını aşan model hücrelerini gösteriyor. Yer adları, hücrelerin Türkiye’de kalan kesimlerine yakın yerleşimlere ait.</p>}
             <p><a href={root + '#method'}>Harita nasıl hazırlanıyor?</a></p>
           </>
         ) : <ReactMarkdown>{entry.story}</ReactMarkdown>}
@@ -163,7 +176,7 @@ export default function HeatAtlas({ country, language }: { country?: string; lan
         </ol>
         <p>Read the legend on each map before comparing colour intensity across countries. The 35 °C threshold is shared, while the colour bands vary with the range of values. The maps cover gridded air temperature and residential population. Local heat vulnerability also depends on health, housing and access to cooling.</p>
         </>)}
-        <p><a href="https://github.com/kenancolak/urban-climate-notes/tree/ce5d946213231bf312aa29c75825cb84043dbd36/projects/so-where-is-it-hot/reproduction">{tr ? '2026 atlas verisi ve yeniden üretim için Python kodu' : 'Reproduce the 2026 atlas using the frozen cell counts and Python code'}</a>.</p>
+        <p><a href="https://github.com/kenancolak/urban-climate-notes/tree/main/projects/so-where-is-it-hot/reproduction">{tr ? '2026 atlas verisi ve yeniden üretim için Python kodu' : 'Reproduce the 2026 atlas using the frozen cell counts and Python code'}</a>.</p>
       </section>
 
       <section aria-labelledby="countries">

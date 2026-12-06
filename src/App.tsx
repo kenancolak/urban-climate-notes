@@ -183,6 +183,8 @@ function App({ initialRoute }: AppProps) {
           <EqualLand />
         ) : route === '/research/so-where-is-it-hot' ? (
           <HeatAtlas language={language} />
+        ) : route === '/research/so-where-is-it-hot/turkiye' ? (
+          <HeatAtlas language={language} country="turkiye" />
         ) : route === '/research/so-where-is-it-hot/spain' ? (
           <HeatAtlas language={language} country="spain" />
         ) : route === '/research/so-where-is-it-hot/united-kingdom' ? (

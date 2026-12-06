@@ -1,4 +1,4 @@
-"""Freeze and render the seven-country 2026 heat atlas."""
+"""Freeze and render the 2026 heat atlas."""
 import argparse
 from datetime import date, timedelta
 import json
@@ -22,6 +22,7 @@ from fetch import TILES, YEARS
 
 ROOT = Path(__file__).resolve().parent
 COUNTRIES = {
+    "tr": ("TUR", "Türkiye", "Türkiye"),
     "fr": ("FRA", "France", "Metropolitan France"),
     "de": ("DEU", "Germany", "Germany"),
     "uk": ("GBR", "United Kingdom", "the United Kingdom"),
@@ -31,17 +32,23 @@ COUNTRIES = {
     "pl": ("POL", "Poland", "Poland"),
 }
 DATES = tuple((date(2026, 1, 1) + timedelta(days=i)).strftime("%m%d") for i in range(336))
-PROJ = Transformer.from_crs(4326, 3035, always_xy=True)
+EUROPE_CRS = "EPSG:3035"
+TURKIYE_CRS = "+proj=laea +lat_0=39 +lon_0=35 +datum=WGS84 +units=m +no_defs"
+
+def map_crs(slug):
+    return TURKIYE_CRS if slug == "tr" else EUROPE_CRS
 PAPER, INK, MUTED, ACCENT = "#faf8f2", "#203037", "#5d635f", "#8d3946"
 HEAT = ["#ece9e1", "#f9e3b4", "#f4c88c", "#ecae75", "#dc8a61", "#c46850", "#a74843", "#872e40", "#651a35"]
 DIFF = ["#335b82", "#6f9dc0", "#b1ccda", "#e9e6db", "#f3cc9e", "#e6a26d", "#d4794a", "#ad4f32", "#864123"]
 HEAT_BINS = {
+    "tr": [5, 10, 20, 40, 60, 80, 100],
     "fr": [4, 7, 10, 15, 30, 60, 80], "de": [4, 7, 10, 15, 20, 25, 30],
     "uk": [1, 2, 3, 4, 5, 6, 8], "es": [4, 7, 10, 15, 30, 60, 80],
     "nl": [1, 2, 3, 5, 8, 12, 20], "it": [5, 10, 20, 30, 40, 60, 80],
     "pl": [1, 2, 3, 5, 8, 12, 20],
 }
 DIFF_BINS = {
+    "tr": [-20, -10, -5, -1, 1, 5, 10, 20],
     "fr": [-20, -10, -5, -1, 1, 5, 10, 20, 35, 50],
     "de": [-15, -10, -5, -1, 1, 5, 10, 15],
     "uk": [-1, -.25, -.05, .05, .25, .5, 1, 2],
@@ -51,6 +58,7 @@ DIFF_BINS = {
     "pl": [-8, -4, -2, -.5, .5, 2, 4, 8],
 }
 LOCATIONS = {
+    "tr": ("Near Rahmanca, Edirne", "Near Ortaköy, Silopi"),
     "fr": ("Near Uzès, north of Nîmes", "Near Uzès, north of Nîmes"),
     "de": ("Near Meißenheim", "Near Scheibenhardt"),
     "uk": ("Near Broad Hinton", "Near Broad Hinton, Compton"),
@@ -60,6 +68,22 @@ LOCATIONS = {
     "pl": ("Near Grębów and Tarnobrzeg", "Near Grębów and Tarnobrzeg"),
 }
 CITIES = {
+    "tr": [
+        ("İstanbul", 28.98, 41.01, 5, 13),
+        ("Bursa", 29.06, 40.19, 7, -12),
+        ("İzmir", 27.14, 38.42, -15, -9),
+        ("Ankara", 32.85, 39.93, 0, 12),
+        ("Konya", 32.48, 37.87, 0, -12),
+        ("Antalya", 30.71, 36.90, -11, -13),
+        ("Adana", 35.33, 37.00, -15, -13),
+        ("Samsun", 36.33, 41.29, 4, 12),
+        ("Kayseri", 35.49, 38.73, 2, 11),
+        ("Gaziantep", 37.38, 37.07, -9, -15),
+        ("Şanlıurfa", 38.80, 37.17, 2, -28),
+        ("Diyarbakır", 40.21, 37.92, 1, 12),
+        ("Erzurum", 41.27, 39.90, 7, 11),
+        ("Van", 43.38, 38.49, 15, 1),
+    ],
     "fr": [("Paris",2.35,48.86,10,13),("Lille",3.06,50.63,19,9),("Rennes",-1.68,48.11,-25,9),("Nantes",-1.55,47.22,-27,-7),("Bordeaux",-.58,44.84,-25,-3),("Lyon",4.84,45.76,25,3),("Toulouse",1.44,43.60,-22,-13),("Marseille",5.37,43.30,14,-18),("Strasbourg",7.75,48.58,27,6),("Dijon",5.04,47.32,19,8),("Nice",7.26,43.71,22,-5),("Ajaccio",8.74,41.92,22,-3)],
     "de": [("Hamburg",9.99,53.55,-15,10),("Berlin",13.4,52.52,17,9),("Cologne",6.96,50.94,-25,7),("Frankfurt",8.68,50.11,-26,6),("Leipzig",12.37,51.34,18,-5),("Stuttgart",9.18,48.78,26,8),("Munich",11.58,48.14,22,-8),("Hanover",9.74,52.38,-21,7),("Dresden",13.74,51.05,23,-15)],
     "uk": [("Belfast",-5.93,54.6,-21,6),("Glasgow",-4.25,55.86,-25,7),("Edinburgh",-3.19,55.95,27,9),("Newcastle",-1.61,54.98,24,4),("Manchester",-2.24,53.48,-30,1),("Birmingham",-1.9,52.48,30,6),("Cardiff",-3.18,51.48,-23,-7),("London",-.128,51.51,25,-6)],
@@ -75,7 +99,8 @@ def read_json(path):
 
 
 def geography(slug):
-    features = read_json(ROOT / "data/boundaries.geojson")["features"]
+    source = "tr-boundary.geojson" if slug == "tr" else "boundaries.geojson"
+    features = read_json(ROOT / "data" / source)["features"]
     g = shape(next(f["geometry"] for f in features if f["properties"]["ADM0_A3"] == COUNTRIES[slug][0]))
     if slug == "fr":
         g = g.intersection(box(-6, 41, 10, 52))
@@ -84,12 +109,12 @@ def geography(slug):
     return g
 
 
-def project(g):
-    return transform(PROJ.transform, g)
+def project(g, projection):
+    return transform(projection.transform, g)
 
 
-def clip_cell(lon, lat, boundary):
-    return boundary.intersection(project(box(lon - .3125, lat - .25, lon + .3125, lat + .25)))
+def clip_cell(lon, lat, boundary, projection):
+    return boundary.intersection(project(box(lon - .3125, lat - .25, lon + .3125, lat + .25), projection))
 
 
 def read_tiles(cache, slug, year):
@@ -111,9 +136,10 @@ def read_tiles(cache, slug, year):
 
 
 def freeze(cache, output, slug):
-    boundary = project(geography(slug))
+    projection = Transformer.from_crs(4326, map_crs(slug), always_xy=True)
+    boundary = project(geography(slug), projection)
     grid = read_tiles(cache, slug, 2026)
-    clips = {key: clip_cell(*key, boundary).area for key in grid}
+    clips = {key: clip_cell(*key, boundary, projection).area for key in grid}
     keys = [key for key, area in clips.items() if area > 0]
     if not np.isclose(sum(clips.values()), boundary.area, rtol=1e-5):
         raise ValueError(f"Incomplete spatial coverage for {slug}")
@@ -137,15 +163,15 @@ def polygon_parts(geometry):
             yield from polygon_parts(part)
 
 
-def population_points(path, boundary, water):
+def population_points(path, boundary, water, crs=EUROPE_CRS):
     with rasterio.open(path) as src:
-        bounds = transform(Transformer.from_crs(3035, src.crs, always_xy=True).transform, boundary).bounds
+        bounds = transform(Transformer.from_crs(crs, src.crs, always_xy=True).transform, boundary).bounds
         win = from_bounds(*bounds, src.transform).round_offsets().round_lengths()
         win = Window(win.col_off - 2, win.row_off - 2, win.width + 4, win.height + 4)
         grid = src.read(1, window=win, masked=True).filled(0)
         rows, cols = np.nonzero(grid >= 5)
         pop = grid[rows, cols]
-        x, y = Transformer.from_crs(src.crs, 3035, always_xy=True).transform(
+        x, y = Transformer.from_crs(src.crs, crs, always_xy=True).transform(
             *(src.window_transform(win) * (cols + .5, rows + .5)))
     order = np.argsort(pop)
     valid = shapely.contains_xy(boundary, x[order], y[order]) & ~shapely.contains_xy(water, x[order], y[order])
@@ -162,8 +188,9 @@ def analyse(slug, data_dir):
     if counts.shape != (len(keys), len(YEARS)) or np.any((counts < 0) | (counts > len(DATES))):
         raise ValueError("Invalid annual counts")
     geo = geography(slug)
-    boundary = project(geo)
-    cells = [clip_cell(*key, boundary) for key in keys]
+    projection = Transformer.from_crs(4326, map_crs(slug), always_xy=True)
+    boundary = project(geo, projection)
+    cells = [clip_cell(*key, boundary, projection) for key in keys]
     weights = np.array([cell.area for cell in cells])
     current, baseline = counts[:, 0], counts[:, 1:].mean(axis=1)
     delta = current - baseline
@@ -180,21 +207,23 @@ def analyse(slug, data_dir):
 def render(slug, population, target, data_dir):
     geo, boundary, cells, keys, values, most, largest, stats = analyse(slug, data_dir)
     current, baseline, delta = values
+    crs = map_crs(slug)
+    projection = Transformer.from_crs(4326, crs, always_xy=True)
     _, country, scope = COUNTRIES[slug]
     water_shapes = read_json(ROOT / "data/lakes.geojson")["features"]
-    excluded = {"nl": {"IJsselmeer"}, "it": {
+    excluded = {"tr": {"Lake Tuz", "Lake Van", "Beyşehir", "Eğirdir", "Ataturk Barajt"}, "nl": {"IJsselmeer"}, "it": {
         "Lago di Garda", "Lake Garda", "Lago Maggiore", "Lake Maggiore", "Lago di Como", "Lake Como"
     }}.get(slug, set())
-    water = shapely.union_all([project(shape(f["geometry"])) for f in water_shapes
+    water = shapely.union_all([project(shape(f["geometry"]), projection) for f in water_shapes
                               if f["properties"]["name"] in excluded]).intersection(boundary)
-    canary = project(geo.intersection(box(-19, 26, -12, 31))) if slug == "es" else None
+    canary = project(geo.intersection(box(-19, 26, -12, 31)), projection) if slug == "es" else None
     main = boundary.difference(canary) if canary is not None else boundary
     heat_edges = [.00001, *HEAT_BINS[slug]]
     bins = HEAT_BINS[slug]
     heat_labels = ["0", f"<{bins[0]}", *[f"{a}–<{b}" for a, b in zip(bins, bins[1:])], f"{bins[-1]}+"]
     diff_edges = DIFF_BINS[slug]
     diff_colors = DIFF + (["#713421", "#56291f"] if slug == "fr" else [])
-    x, y, pop = population_points(population, boundary, water)
+    x, y, pop = population_points(population, boundary, water, crs)
     fig = plt.figure(figsize=(12, 12), facecolor=PAPER)
 
     def put(xpos, ypos, text, **style):
@@ -237,7 +266,7 @@ def render(slug, population, target, data_dir):
 
     def mark(ax, inset, index, label, offset):
         cell = cells[index]
-        point = Point(*PROJ.transform(*keys[index]))
+        point = Point(*projection.transform(*keys[index]))
         if not cell.covers(point):
             point = cell.representative_point()
         target_ax = inset if inset is not None and canary.covers(point) else ax
@@ -278,18 +307,18 @@ def render(slug, population, target, data_dir):
         inset = panel([.067, .105, .19, .072], delta, diff_colors, diff_edges, canary, people=True)
         put(.07, .103, "Canary Islands", fontsize=7.3, color=MUTED)
     if slug == "nl":
-        a, b = PROJ.transform(5.38, 52.72)
+        a, b = projection.transform(5.38, 52.72)
         ax.annotate("IJsselmeer", (a, b), (-20, 0), textcoords="offset points",
                     ha="right", fontsize=8.4, color="#526d74", fontstyle="italic", zorder=4)
     for label, lon, lat, ox, oy in CITIES[slug]:
-        a, b = PROJ.transform(lon, lat)
+        a, b = projection.transform(lon, lat)
         ax.scatter([a], [b], s=10, c=INK, edgecolor=PAPER, lw=.65, zorder=6)
         ax.annotate(label, (a,b), (ox,oy), textcoords="offset points", ha="center", va="center",
                     fontsize=10.8, color=INK, fontweight="medium", zorder=7,
                     path_effects=[effects.withStroke(linewidth=3.1, foreground=PAPER)],
                     arrowprops={"arrowstyle": "-", "color": "#746d63", "lw": .5, "shrinkA": 3, "shrinkB": 2})
     for j, i in enumerate(largest):
-        offset = {"fr":(-27, 9), "pl":(27,-12)}.get(slug, (-24,12) if j % 2 == 0 else (24,-10))
+        offset = {"fr":(-27, 9), "pl":(27,-12), "tr":(-15,24)}.get(slug, (-24,12) if j % 2 == 0 else (24,-10))
         mark(ax, inset, i, "1 + 2" if i in most else "1", offset)
     for j, i in enumerate(i for i in most if i not in largest):
         mark(ax, inset, i, "2", (24,-12) if j % 2 == 0 else (25,12))
@@ -300,7 +329,10 @@ def render(slug, population, target, data_dir):
     first, second = LOCATIONS[slug]
     put(.717, .340, first, fontsize=9.2 if slug in {"fr","pl"} else 9, color=MUTED)
     put(.717, .231, second, fontsize=9.2 if slug in {"fr","pl"} else 9, color=MUTED)
-    if slug in {"fr","pl"}:
+    if slug == "tr":
+        i = largest[0]
+        put(.717, .320, f"{baseline[i]:.1f} days historically · {current[i]} in 2026", fontsize=8.2, color=MUTED)
+    if slug in {"fr","pl","tr"}:
         put(.717, .210, f"Historical average: {baseline[most[0]]:.1f} days", fontsize=8.2, color=MUTED)
     if len(most) > 1:
         put(.717, .208, f"{len(most)} grid cells tied for the highest count", fontsize=8.2, color=MUTED)

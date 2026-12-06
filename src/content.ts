@@ -219,6 +219,12 @@ export const sectionSearchContent = [
     content: 'Extreme heat atlas hot days 35 degrees population exposure climate normals 1991–2020 maps',
   },
   {
+    title: 'Türkiye: Days Above 35 °C',
+    href: '/research/so-where-is-it-hot/turkiye',
+    description: 'Days above 35 °C in Türkiye in 2026 compared with the 1991–2020 average, with residential population.',
+    content: 'Türkiye Turkey 2026 heat atlas hot days 35 degrees NASA POWER GHSL population',
+  },
+  {
     title: 'Spain’s Days Above 35 °C',
     href: '/research/so-where-is-it-hot/spain',
     description: 'Where hot days were most frequent in Spain in 2026 and where they rose the most above the 1991–2020 average.',
