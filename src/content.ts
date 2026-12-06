@@ -249,6 +249,18 @@ export const sectionSearchContent = [
     content: 'Italy Italia Sicily Sardinia 2026 heat atlas 35 degrees hot days population exposure NASA POWER',
   },
   {
+    title: 'France: Days Above 35 °C',
+    href: '/research/so-where-is-it-hot/france',
+    description: 'Days above 35 °C in 2026 compared with the 1991–2020 average in metropolitan France, including Corsica.',
+    content: 'France 2026 heat atlas 35 degrees population exposure NASA POWER',
+  },
+  {
+    title: 'Poland: Days Above 35 °C',
+    href: '/research/so-where-is-it-hot/poland',
+    description: 'Days above 35 °C in 2026 compared with the 1991–2020 average in Poland.',
+    content: 'Poland 2026 heat atlas 35 degrees population exposure NASA POWER',
+  },
+  {
     title: 'Equal People, Unequal Land',
     href: '/research/equal-people-unequal-land',
     description: 'A population atlas with four equal-population sectors per country. Read the method and explore seven European countries.',

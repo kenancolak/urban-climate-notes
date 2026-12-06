@@ -11,6 +11,11 @@ import netherlands from '../projects/so-where-is-it-hot/netherlands.md?raw';
 import italyMap from '../images/heat-atlas/italy-2026.webp';
 import italy from '../projects/so-where-is-it-hot/italy.md?raw';
 
+import franceMap from '../images/heat-atlas/france-2026.webp';
+import france from '../projects/so-where-is-it-hot/france.md?raw';
+import polandMap from '../images/heat-atlas/poland-2026.webp';
+import poland from '../projects/so-where-is-it-hot/poland.md?raw';
+
 const root = import.meta.env.BASE_URL + 'research/so-where-is-it-hot/';
 export const heatAtlasTitle = 'So, Where Is It Hot?';
 
@@ -30,14 +35,24 @@ export function HeatAtlasCard() {
 
 const countries = [
   {
-    slug: 'spain',
-    name: 'Spain',
+    slug: 'france',
+    name: 'France',
     year: 2026,
-    title: 'Spain’s Days Above 35 °C',
-    description: 'Where hot days were most frequent in 2026, and where they rose the most above the local average.',
-    map,
-    story: spain,
-    summary: 'Spain averaged 21.8 more days above 35 °C than in 1991–2020, weighted by area. The largest increase occurred in a different place from the highest hot-day count.',
+    title: 'France: Days Above 35 °C',
+    description: 'Days above 35 °C in 2026 compared with the 1991–2020 average in metropolitan France, including Corsica.',
+    map: franceMap,
+    story: france,
+    summary: 'The area-weighted change was +21.57 days above 35 °C. The highest grid-cell count was 76 days.',
+  },
+  {
+    slug: 'germany',
+    name: 'Germany',
+    year: 2026,
+    title: 'Germany: Days Above 35 °C',
+    description: 'Days above 35 °C in Germany in 2026 compared with the 1991–2020 average.',
+    map: germanyMap,
+    story: germany,
+    summary: 'The area-weighted count rose by 3.77 days above 35 °C. The highest count was 21 days near Karlsruhe, while the largest increase was farther south along the Upper Rhine.',
   },
   {
     slug: 'united-kingdom',
@@ -50,14 +65,14 @@ const countries = [
     summary: 'Days above 35 °C were confined to southern England. The highest count was two days, and the area-weighted increase across the UK was 0.14 days.',
   },
   {
-    slug: 'germany',
-    name: 'Germany',
+    slug: 'spain',
+    name: 'Spain',
     year: 2026,
-    title: 'Germany: Days Above 35 °C',
-    description: 'Days above 35 °C in Germany in 2026 compared with the 1991–2020 average.',
-    map: germanyMap,
-    story: germany,
-    summary: 'The area-weighted count rose by 3.77 days above 35 °C. The highest count was 21 days near Karlsruhe, while the largest increase was farther south along the Upper Rhine.',
+    title: 'Spain’s Days Above 35 °C',
+    description: 'Where hot days were most frequent in 2026, and where they rose the most above the local average.',
+    map,
+    story: spain,
+    summary: 'Spain averaged 21.8 more days above 35 °C than in 1991–2020, weighted by area. The largest increase occurred in a different place from the highest hot-day count.',
   },
   {
     slug: 'netherlands',
@@ -78,6 +93,16 @@ const countries = [
     map: italyMap,
     story: italy,
     summary: 'An area-weighted increase of 18.8 days above 35 °C. The highest count was 71 days in a grid cell in southern Tuscany.',
+  },
+  {
+    slug: 'poland',
+    name: 'Poland',
+    year: 2026,
+    title: 'Poland: Days Above 35 °C',
+    description: 'Days above 35 °C in 2026 compared with the 1991–2020 average in Poland.',
+    map: polandMap,
+    story: poland,
+    summary: 'The area-weighted change was +3.78 days above 35 °C. The highest grid-cell count was 11 days.',
   },
 ];
 
