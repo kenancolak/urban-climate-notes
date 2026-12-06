@@ -1,4 +1,5 @@
 import ReactMarkdown from 'react-markdown';
+import { heatAtlasTurkishCountries, heatAtlasTurkishMethod, heatAtlasTurkishTitle } from './heatAtlasTurkish';
 import map from '../images/heat-atlas/spain-2026.webp';
 import spain from '../projects/so-where-is-it-hot/spain.md?raw';
 import ukMap from '../images/heat-atlas/united-kingdom-2026.webp';
@@ -19,16 +20,19 @@ import poland from '../projects/so-where-is-it-hot/poland.md?raw';
 const root = import.meta.env.BASE_URL + 'research/so-where-is-it-hot/';
 export const heatAtlasTitle = 'So, Where Is It Hot?';
 
-export function HeatAtlasCard() {
+type AtlasLanguage = 'en' | 'tr';
+
+export function HeatAtlasCard({ language = 'en' }: { language?: AtlasLanguage }) {
+  const tr = language === 'tr';
   return (
-    <article className="atlas-card atlas-card-research">
+    <article className="atlas-card atlas-card-research" lang={language}>
       <div className="atlas-card-copy">
-        <h2><a href={root}>{heatAtlasTitle}</a></h2>
-        <p>Where does extreme heat recur, and where are hot days becoming more frequent? Explore the country maps and their historical baselines.</p>
-        <a className="text-link" href={root}>Explore the atlas <span aria-hidden="true">→</span></a>
+        <h2><a href={root}>{tr ? heatAtlasTurkishTitle : heatAtlasTitle}</a></h2>
+        <p>{tr ? 'Aşırı sıcaklar nerede sık görülüyor? Sıcak günler nerede artıyor? Ülke haritalarını geçmiş ortalamalarıyla birlikte incele.' : 'Where does extreme heat recur, and where are hot days becoming more frequent? Explore the country maps and their historical baselines.'}</p>
+        <a className="text-link" href={root}>{tr ? 'Atlası incele' : 'Explore the atlas'} <span aria-hidden="true">→</span></a>
       </div>
       <img className="atlas-card-map" src={map} width={2400} height={2400} loading="lazy"
-        alt="Three maps of Spain comparing hot days in 2026 with the 1991–2020 average" />
+        alt={tr ? 'İspanya’da 2026 sıcak gün sayısını 1991–2020 ortalamasıyla karşılaştıran üç panel' : 'Three maps of Spain comparing hot days in 2026 with the 1991–2020 average'} />
     </article>
   );
 }
@@ -106,39 +110,50 @@ const countries = [
   },
 ];
 
-export default function HeatAtlas({ country }: { country?: string }) {
+export default function HeatAtlas({ country, language }: { country?: string; language: AtlasLanguage }) {
+  const tr = language === 'tr';
+  const title = tr ? heatAtlasTurkishTitle : heatAtlasTitle;
   const entry = countries.find(({ slug }) => slug === country);
   if (entry) {
+    const translation = tr ? heatAtlasTurkishCountries[entry.slug] : undefined;
     return (
-      <article className="prose-page equal-land" lang="en">
+      <article className="prose-page equal-land" lang={language}>
         <header className="page-intro">
-          <p className="eyebrow"><a href={root}>{heatAtlasTitle}</a></p>
-          <h1>{entry.title}</h1>
-          <p>{entry.description}</p>
+          <p className="eyebrow"><a href={root}>{title}</a></p>
+          <h1>{translation ? `${translation.name} — 35 °C’yi aşan günler` : entry.title}</h1>
+          <p>{translation ? `${entry.year} sıcak gün sayısı ve 1991–2020 ortalaması` : entry.description}</p>
         </header>
         <figure className="heat-atlas-map">
-          <a href={entry.map} aria-label={`Open the full-size ${entry.name} heat map`}>
+          <a href={entry.map} aria-label={translation ? `${translation.name} haritasını tam boyutta aç` : `Open the full-size ${entry.name} heat map`}>
             <img src={entry.map} width={2400} height={2400}
-              alt={`${entry.name}’s days above 35 °C in ${entry.year}, the 1991–2020 average, and the difference with residential population`} />
+              alt={translation ? `${translation.name}: 2026’da 35 °C’yi aşan gün sayısı, 1991–2020 ortalaması ve nüfus katmanıyla birlikte fark` : `${entry.name}’s days above 35 °C in ${entry.year}, the 1991–2020 average, and the difference with residential population`} />
           </a>
-          <figcaption>1 January–2 December in every year. The third panel shows the difference from the local historical average.</figcaption>
+          <figcaption>{tr ? 'Her yıl 1 Ocak–2 Aralık. Üçüncü panel, yerel geçmiş ortalamaya göre farkı gösteriyor.' : '1 January–2 December in every year. The third panel shows the difference from the local historical average.'}</figcaption>
         </figure>
-        <ReactMarkdown>{entry.story}</ReactMarkdown>
+        {translation ? (
+          <>
+            <p>{translation.summary}</p>
+            <p><strong>1 · En büyük artış.</strong> {translation.markers[0]}</p>
+            <p><strong>2 · En fazla sıcak gün.</strong> {translation.markers[1]}</p>
+            <p><a href={root + '#method'}>Harita nasıl hazırlanıyor?</a></p>
+          </>
+        ) : <ReactMarkdown>{entry.story}</ReactMarkdown>}
       </article>
     );
   }
 
   return (
-    <article className="prose-page equal-land" lang="en">
+    <article className="prose-page equal-land" lang={language}>
       <header className="page-intro">
-        <p className="eyebrow">Research project · Climate atlas</p>
-        <h1>{heatAtlasTitle}</h1>
-        <p>Where is extreme heat frequent, and where are hot days becoming more common?</p>
+        <p className="eyebrow">{tr ? 'Araştırma projesi · İklim atlası' : 'Research project · Climate atlas'}</p>
+        <h1>{title}</h1>
+        <p>{tr ? 'Aşırı sıcaklar nerede sık görülüyor, sıcak günler nerede artıyor?' : 'Where is extreme heat frequent, and where are hot days becoming more common?'}</p>
       </header>
-      <p><a href="#method">Method</a> · <a href="#countries">Country maps</a></p>
+      <p><a href="#method">{tr ? "Yöntem" : "Method"}</a> · <a href="#countries">{tr ? "Ülke haritaları" : "Country maps"}</a></p>
 
       <section aria-labelledby="method">
-        <h2 id="method">How the atlas is made</h2>
+        <h2 id="method">{tr ? 'Atlas nasıl hazırlanıyor?' : 'How the atlas is made'}</h2>
+        {tr ? <ReactMarkdown>{heatAtlasTurkishMethod}</ReactMarkdown> : (<>
         <p>A count of hot days answers one question. The change from a place’s own historical average answers another. Each country has three panels so both can be read on the same page.</p>
         <ol>
           <li><strong>Count days above 35 °C.</strong> Use the <a href="https://power.larc.nasa.gov/docs/services/api/temporal/daily/">NASA POWER</a> daily maximum air temperature at 2 m. Count days strictly above 35 °C in each 0.5° × 0.625° grid cell. The first panel covers 1 January–2 December 2026, in UTC.</li>
@@ -147,27 +162,35 @@ export default function HeatAtlas({ country }: { country?: string }) {
           <li><strong>Read the population overlay.</strong> The dots show estimated residential population from <a href="https://human-settlement.emergency.copernicus.eu/downloadWizard.php">GHSL 2025</a> at 1 km resolution. Larger dots indicate more residents. The headline country figure weights the change by the area of each temperature cell within the mapped boundary.</li>
         </ol>
         <p>Read the legend on each map before comparing colour intensity across countries. The 35 °C threshold is shared, while the colour bands vary with the range of values. The maps cover gridded air temperature and residential population. Local heat vulnerability also depends on health, housing and access to cooling.</p>
-        <p><a href="https://github.com/kenancolak/urban-climate-notes/tree/ce5d946213231bf312aa29c75825cb84043dbd36/projects/so-where-is-it-hot/reproduction">Reproduce the 2026 atlas using the frozen cell counts and Python code</a>.</p>
+        </>)}
+        <p><a href="https://github.com/kenancolak/urban-climate-notes/tree/ce5d946213231bf312aa29c75825cb84043dbd36/projects/so-where-is-it-hot/reproduction">{tr ? '2026 atlas verisi ve yeniden üretim için Python kodu' : 'Reproduce the 2026 atlas using the frozen cell counts and Python code'}</a>.</p>
       </section>
 
       <section aria-labelledby="countries">
-        <h2 id="countries">Country maps</h2>
-        <nav aria-label="Country maps" className="equal-land-country-links">
-          {countries.map(({ slug, name }) => <a key={slug} href={`#${slug}`}>{name}</a>)}
+        <h2 id="countries">{tr ? 'Ülke haritaları' : 'Country maps'}</h2>
+        <nav aria-label={tr ? 'Ülke haritaları' : 'Country maps'} className="equal-land-country-links">
+          {countries.map(({ slug, name }) => (
+            <a key={slug} href={`#${slug}`}>{tr ? heatAtlasTurkishCountries[slug].name : name}</a>
+          ))}
         </nav>
-        {countries.map(({ slug, name, year, map, summary }) => (
-          <section key={slug} aria-labelledby={slug}>
-            <h3 id={slug}>{name} · {year}</h3>
-            <p>{summary}</p>
-            <figure className="heat-atlas-map">
-              <a href={root + slug + '/'} aria-label={`Read the ${name} analysis`}>
-                <img src={map} width={2400} height={2400} loading="lazy"
-                  alt={`Three maps comparing ${name}’s days above 35 °C with its historical average`} />
-              </a>
-            </figure>
-            <p><a className="text-link" href={root + slug + '/'}>Read the {name} analysis <span aria-hidden="true">→</span></a></p>
-          </section>
-        ))}
+        {countries.map(({ slug, name, year, map, summary }) => {
+          const translation = tr ? heatAtlasTurkishCountries[slug] : undefined;
+          const countryName = translation?.name ?? name;
+          const analysis = tr ? `${countryName} incelemesini oku` : `Read the ${countryName} analysis`;
+          return (
+            <section key={slug} aria-labelledby={slug}>
+              <h3 id={slug}>{countryName} · {year}</h3>
+              <p>{translation?.summary ?? summary}</p>
+              <figure className="heat-atlas-map">
+                <a href={root + slug + '/'} aria-label={analysis}>
+                  <img src={map} width={2400} height={2400} loading="lazy"
+                    alt={tr ? `${countryName} için 35 °C’yi aşan günleri geçmiş ortalamayla karşılaştıran üç panel` : `Three maps comparing ${countryName}’s days above 35 °C with its historical average`} />
+                </a>
+              </figure>
+              <p><a className="text-link" href={root + slug + '/'}>{analysis} <span aria-hidden="true">→</span></a></p>
+            </section>
+          );
+        })}
       </section>
     </article>
   );
