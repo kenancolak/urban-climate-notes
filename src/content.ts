@@ -243,6 +243,12 @@ export const sectionSearchContent = [
     content: 'Netherlands Holland Limburg 2026 heat atlas 35 degrees hot days population exposure NASA POWER',
   },
   {
+    title: 'Italy: Days Above 35 °C',
+    href: '/research/so-where-is-it-hot/italy',
+    description: 'Days above 35 °C in Italy in 2026, compared with the 1991–2020 average.',
+    content: 'Italy Italia Sicily Sardinia 2026 heat atlas 35 degrees hot days population exposure NASA POWER',
+  },
+  {
     title: 'Equal People, Unequal Land',
     href: '/research/equal-people-unequal-land',
     description: 'A population atlas with four equal-population sectors per country. Read the method and explore seven European countries.',

@@ -182,6 +182,8 @@ function App({ initialRoute }: AppProps) {
           <HeatAtlas country="germany" />
         ) : route === '/research/so-where-is-it-hot/netherlands' ? (
           <HeatAtlas country="netherlands" />
+        ) : route === '/research/so-where-is-it-hot/italy' ? (
+          <HeatAtlas country="italy" />
         ) : route === '/research' ? (
           <ResearchPage />
         ) : route === '/about' ? (

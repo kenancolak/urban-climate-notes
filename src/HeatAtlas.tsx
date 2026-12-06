@@ -8,6 +8,9 @@ import germany from '../projects/so-where-is-it-hot/germany.md?raw';
 import netherlandsMap from '../images/heat-atlas/netherlands-2026.webp';
 import netherlands from '../projects/so-where-is-it-hot/netherlands.md?raw';
 
+import italyMap from '../images/heat-atlas/italy-2026.webp';
+import italy from '../projects/so-where-is-it-hot/italy.md?raw';
+
 const root = import.meta.env.BASE_URL + 'research/so-where-is-it-hot/';
 export const heatAtlasTitle = 'So, Where Is It Hot?';
 
@@ -16,7 +19,7 @@ export function HeatAtlasCard() {
     <article className="atlas-card atlas-card-research">
       <div className="atlas-card-copy">
         <h2><a href={root}>{heatAtlasTitle}</a></h2>
-        <p>Where does extreme heat recur, and where are hot days becoming more frequent? Explore the country maps for Spain, the United Kingdom, Germany and the Netherlands.</p>
+        <p>Where does extreme heat recur, and where are hot days becoming more frequent? Explore the country maps and their historical baselines.</p>
         <a className="text-link" href={root}>Explore the atlas <span aria-hidden="true">→</span></a>
       </div>
       <img className="atlas-card-map" src={map} width={2400} height={2400} loading="lazy"
@@ -65,6 +68,16 @@ const countries = [
     map: netherlandsMap,
     story: netherlands,
     summary: 'A grid cell on the Limburg border recorded six days above 35 °C, against a historical average of half a day. The area-weighted increase across the European Netherlands was 0.46 days.',
+  },
+  {
+    slug: 'italy',
+    name: 'Italy',
+    year: 2026,
+    title: 'Italy: Days Above 35 °C',
+    description: 'Days above 35 °C in Italy in 2026 compared with the 1991–2020 average.',
+    map: italyMap,
+    story: italy,
+    summary: 'An area-weighted increase of 18.8 days above 35 °C. The highest count was 71 days in a grid cell in southern Tuscany.',
   },
 ];
 
