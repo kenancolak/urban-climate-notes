@@ -1,6 +1,8 @@
 Between 1 January and 2 December 2026, Poland averaged **4.26 days above 35 °C**, weighted by area. The 1991–2020 average for the same dates was **0.48 days**, a difference of **+3.78 days**.
 
-The highest count in any grid cell was **11 days**, compared with that cell’s historical average of **1.4 days**. The largest local increase, **9.6 days**, occurred in the same cell. The lower map puts these changes alongside residential population.
+**1 · Largest increase.** The grid cell near Grębów, between Tarnobrzeg and Stalowa Wola had **9.6 more days above 35 °C** than its historical average.
+
+**2 · Most hot days.** The same cell near Grębów, between Tarnobrzeg and Stalowa Wola had the highest 2026 count, **11 days**, compared with a historical average of **1.4 days**. Marker 2 appears on the 2026 count map. The lower map marks the cell **1 + 2** because both maxima coincide.
 
 ## How to read the map
 
