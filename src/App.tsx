@@ -8,13 +8,14 @@ import { UrbanClimateTodayAustin, UrbanClimateTodayCopenhagen, UrbanClimateToday
 import { getArticleMarkdown, getHeadings, getSeoForRoute, notes, publicationDate, sectionSearchContent, slugify } from './content';
 import type { Note } from './content';
 import EqualLand, { EqualLandCard } from './EqualLand';
+import HeatAtlas, { HeatAtlasCard } from './HeatAtlas';
 
 const baseUrl = import.meta.env.BASE_URL;
 
 const navigation = [
   { en: 'Research', tr: 'Araştırma', route: '/research' },
   { en: 'Writing', tr: 'Yazılar', route: '/notes' },
-  { en: 'Population Atlas', tr: 'Nüfus Atlası', route: '/research/equal-people-unequal-land' },
+  { en: 'Atlases', tr: 'Atlaslar', route: '/atlases' },
   { en: 'About', tr: 'Hakkımda', route: '/about' },
 ];
 
@@ -167,8 +168,20 @@ function App({ initialRoute }: AppProps) {
           <UrbanClimateTodayArchive />
         ) : route === '/methods' ? (
           <MethodsPage />
+        ) : route === '/atlases' ? (
+          <AtlasesPage />
         ) : route === '/research/equal-people-unequal-land' ? (
           <EqualLand />
+        ) : route === '/research/so-where-is-it-hot' ? (
+          <HeatAtlas />
+        ) : route === '/research/so-where-is-it-hot/spain' ? (
+          <HeatAtlas country="spain" />
+        ) : route === '/research/so-where-is-it-hot/united-kingdom' ? (
+          <HeatAtlas country="united-kingdom" />
+        ) : route === '/research/so-where-is-it-hot/germany' ? (
+          <HeatAtlas country="germany" />
+        ) : route === '/research/so-where-is-it-hot/netherlands' ? (
+          <HeatAtlas country="netherlands" />
         ) : route === '/research' ? (
           <ResearchPage />
         ) : route === '/about' ? (
@@ -199,7 +212,10 @@ function isActiveRoute(route: string, href: string) {
 }
 
 function isNavigationActive(route: string, href: string) {
-  if (href === '/research' && isActiveRoute(route, '/research/equal-people-unequal-land')) return false;
+  const isAtlasProject = isActiveRoute(route, '/research/equal-people-unequal-land')
+    || isActiveRoute(route, '/research/so-where-is-it-hot');
+  if (isAtlasProject && href === '/atlases') return true;
+  if (isAtlasProject && href === '/research') return false;
   return isActiveRoute(route, href) || (href === '/notes' && isActiveRoute(route, '/today'));
 }
 
@@ -614,8 +630,18 @@ function MethodsPage() {
   );
 }
 
+function AtlasesPage() {
+  return (
+    <>
+      <PageIntro eyebrow="Research projects" title="Atlases" description="Explore country maps of population geography and extreme heat." />
+      <EqualLandCard />
+      <HeatAtlasCard />
+    </>
+  );
+}
+
 function ResearchPage() {
-  return <><PageIntro eyebrow="Research projects" title="Research" description="Urban climate, urban form and population geography." /><EqualLandCard /><ProjectCards /><section className="prose-page" aria-labelledby="research-areas"><h2 id="research-areas">Research areas</h2><ul>{['Urban Climate', 'Urban Morphology', 'Remote Sensing', 'GIS and Spatial Analysis', 'Climate-Responsive Planning'].map(area => <li key={area}>{area}</li>)}</ul></section></>;
+  return <><PageIntro eyebrow="Research projects" title="Research" description="Urban climate, urban form and population geography." /><EqualLandCard /><HeatAtlasCard /><ProjectCards /><section className="prose-page" aria-labelledby="research-areas"><h2 id="research-areas">Research areas</h2><ul>{['Urban Climate', 'Urban Morphology', 'Remote Sensing', 'GIS and Spatial Analysis', 'Climate-Responsive Planning'].map(area => <li key={area}>{area}</li>)}</ul></section></>;
 }
 
 function NotFoundPage() {
