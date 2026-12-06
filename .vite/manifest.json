@@ -1,18 +1,53 @@
 {
+  "images/heat-atlas/france-2026.webp": {
+    "file": "assets/france-2026-CFjHCVNJ.webp",
+    "src": "images/heat-atlas/france-2026.webp"
+  },
+  "images/heat-atlas/germany-2026.webp": {
+    "file": "assets/germany-2026-BgYsHS5K.webp",
+    "src": "images/heat-atlas/germany-2026.webp"
+  },
+  "images/heat-atlas/italy-2026.webp": {
+    "file": "assets/italy-2026-DSf3j7pH.webp",
+    "src": "images/heat-atlas/italy-2026.webp"
+  },
+  "images/heat-atlas/netherlands-2026.webp": {
+    "file": "assets/netherlands-2026-B1-3w2mh.webp",
+    "src": "images/heat-atlas/netherlands-2026.webp"
+  },
+  "images/heat-atlas/poland-2026.webp": {
+    "file": "assets/poland-2026-DRY4v75e.webp",
+    "src": "images/heat-atlas/poland-2026.webp"
+  },
+  "images/heat-atlas/spain-2026.webp": {
+    "file": "assets/spain-2026-dccI9qb7.webp",
+    "src": "images/heat-atlas/spain-2026.webp"
+  },
+  "images/heat-atlas/united-kingdom-2026.webp": {
+    "file": "assets/united-kingdom-2026-fRFVlD5s.webp",
+    "src": "images/heat-atlas/united-kingdom-2026.webp"
+  },
   "images/urban-climate-notes-logo.jpg": {
     "file": "assets/urban-climate-notes-logo-BLDI6r94.jpg",
     "src": "images/urban-climate-notes-logo.jpg"
   },
   "index.html": {
-    "file": "assets/index-Dpr9Jpu_.js",
+    "file": "assets/index-B5PI0EHg.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "css": [
-      "assets/index-Y8WTgJPk.css"
+      "assets/index-B3LWnBES.css"
     ],
     "assets": [
-      "assets/urban-climate-notes-logo-BLDI6r94.jpg"
+      "assets/urban-climate-notes-logo-BLDI6r94.jpg",
+      "assets/spain-2026-dccI9qb7.webp",
+      "assets/united-kingdom-2026-fRFVlD5s.webp",
+      "assets/germany-2026-BgYsHS5K.webp",
+      "assets/netherlands-2026-B1-3w2mh.webp",
+      "assets/italy-2026-DSf3j7pH.webp",
+      "assets/france-2026-CFjHCVNJ.webp",
+      "assets/poland-2026-DRY4v75e.webp"
     ]
   }
 }
