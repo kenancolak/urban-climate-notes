@@ -42,7 +42,7 @@ const countries = [
     description: 'Days above 35 °C in 2026 compared with the 1991–2020 average in metropolitan France, including Corsica.',
     map: franceMap,
     story: france,
-    summary: 'The area-weighted change was +21.57 days above 35 °C. The highest grid-cell count was 76 days.',
+    summary: 'Across metropolitan France, including Corsica, the area-weighted count rose from 1.9 days to 23.5. The grid cell near Uzès had both the most hot days (76) and the largest increase (+62.2 days). The historical map shows how concentrated the 35 °C exceedances used to be. In 2026, they extended across a much broader part of the mainland.',
   },
   {
     slug: 'germany',
@@ -52,7 +52,7 @@ const countries = [
     description: 'Days above 35 °C in Germany in 2026 compared with the 1991–2020 average.',
     map: germanyMap,
     story: germany,
-    summary: 'The area-weighted count rose by 3.77 days above 35 °C. The highest count was 21 days near Karlsruhe, while the largest increase was farther south along the Upper Rhine.',
+    summary: 'The largest increase appeared along the Upper Rhine, near Meißenheim (+19.0 days), while the highest count was in a different cell, near Scheibenhardt (21 days). Across Germany, the area-weighted count rose from 0.42 to 4.19 days. The two markers show how even neighbouring parts of the southwest can lead on different measures.',
   },
   {
     slug: 'united-kingdom',
@@ -62,7 +62,7 @@ const countries = [
     description: 'Two grid cells in southern England recorded two days above 35 °C, the highest count in the UK map.',
     map: ukMap,
     story: uk,
-    summary: 'Days above 35 °C were confined to southern England. The highest count was two days, and the area-weighted increase across the UK was 0.14 days.',
+    summary: 'The exceedances were confined to southern England. Cells near Broad Hinton and Compton tied for the highest count, at two days apiece. Broad Hinton also had the largest increase (+2.0 days), while the area-weighted increase across the UK was only 0.14 days. At a fixed threshold of 35 °C, a local hot spell can leave a small footprint on the national map.',
   },
   {
     slug: 'spain',
@@ -72,7 +72,7 @@ const countries = [
     description: 'Where hot days were most frequent in 2026, and where they rose the most above the local average.',
     map,
     story: spain,
-    summary: 'Spain averaged 21.8 more days above 35 °C than in 1991–2020, weighted by area. The largest increase occurred in a different place from the highest hot-day count.',
+    summary: 'The cell near Carmona had the highest count, at 97 days, against a historical average of 70.5. The largest increase was much farther northeast, near Alcanó (+53.9 days). Spain’s area-weighted count rose from 17.0 to 38.8 days. The difference panel draws attention to places gaining many more hot days than usual, even where the 2026 count is lower.',
   },
   {
     slug: 'netherlands',
@@ -82,7 +82,7 @@ const countries = [
     description: 'Days above 35 °C in the European Netherlands in 2026 compared with the 1991–2020 average.',
     map: netherlandsMap,
     story: netherlands,
-    summary: 'A grid cell on the Limburg border recorded six days above 35 °C, against a historical average of half a day. The area-weighted increase across the European Netherlands was 0.46 days.',
+    summary: 'The European Netherlands averaged 0.51 days above the threshold in 2026, against 0.05 historically. A cell on the Limburg border near Herkenbosch recorded six days and also had the largest increase (+5.5 days). On the population overlay, the dense western urban corridor and the largest increase in the southeast stand out in different parts of the map.',
   },
   {
     slug: 'italy',
@@ -92,7 +92,7 @@ const countries = [
     description: 'Days above 35 °C in Italy in 2026 compared with the 1991–2020 average.',
     map: italyMap,
     story: italy,
-    summary: 'An area-weighted increase of 18.8 days above 35 °C. The highest count was 71 days in a grid cell in southern Tuscany.',
+    summary: 'The area-weighted count rose from 7.0 to 25.8 days. Both markers point to the cell near Sarteano, with 71 hot days compared with a historical average of 13.3. The maps also show why the baseline matters for Sicily and Sardinia: a place with many hot days can already have had a high historical count.',
   },
   {
     slug: 'poland',
@@ -102,7 +102,7 @@ const countries = [
     description: 'Days above 35 °C in 2026 compared with the 1991–2020 average in Poland.',
     map: polandMap,
     story: poland,
-    summary: 'The area-weighted change was +3.78 days above 35 °C. The highest grid-cell count was 11 days.',
+    summary: 'The area-weighted count rose from 0.48 to 4.26 days. The cell near Grębów, between Tarnobrzeg and Stalowa Wola, had both the highest count (11 days) and the largest increase (+9.6 days). The maps show how several additional hot days can change the local picture where the threshold was rarely crossed in the baseline.',
   },
 ];
 
@@ -139,13 +139,15 @@ export default function HeatAtlas({ country }: { country?: string }) {
 
       <section aria-labelledby="method">
         <h2 id="method">How the atlas is made</h2>
+        <p>A count of hot days answers one question. The change from a place’s own historical average answers another. Each country has three panels so both can be read on the same page.</p>
         <ol>
-          <li><strong>Count hot days.</strong> Each day is counted when the <a href="https://power.larc.nasa.gov/docs/services/api/temporal/daily/">NASA POWER</a> daily maximum 2 m air temperature is above 35 °C. The temperature grid is 0.5° × 0.625° and days use UTC.</li>
-          <li><strong>Calculate the local baseline.</strong> For each cell, average its hot-day counts from 1991 to 2020. Each year uses the same calendar dates as the comparison year, excluding 29 February.</li>
-          <li><strong>Map the difference.</strong> Subtract the historical average from the comparison-year count. The first two maps use the same colour scale. On the third map, orange indicates more hot days and blue indicates fewer. Marker 1 identifies the largest increase. Marker 2 identifies the highest current-year count. A combined marker means both occur in the same cell.</li>
-          <li><strong>Add population.</strong> The dots on the difference map show <a href="https://human-settlement.emergency.copernicus.eu/downloadWizard.php">GHSL 2025 residential population</a>. Larger dots indicate more residents. Country summaries are area-weighted using the mapped boundary.</li>
+          <li><strong>Count days above 35 °C.</strong> Use the <a href="https://power.larc.nasa.gov/docs/services/api/temporal/daily/">NASA POWER</a> daily maximum air temperature at 2 m. Count days strictly above 35 °C in each 0.5° × 0.625° grid cell. The first panel covers 1 January–2 December 2026, in UTC.</li>
+          <li><strong>Establish the local baseline.</strong> Count exceedances over the same calendar dates in each year from 1991 to 2020, skipping 29 February, and average those 30 counts cell by cell. The first two panels share a colour scale so the raw counts can be compared directly within each country.</li>
+          <li><strong>Calculate the change.</strong> Subtract the historical average from the 2026 count. Orange shows more hot days than usual and blue shows fewer. Marker 1 shows the largest increase in days. Marker 2 shows the highest 2026 count. Both numbers appear together when the same cell tops both measures. Tied maxima are shown separately.</li>
+          <li><strong>Read the population overlay.</strong> The dots show estimated residential population from <a href="https://human-settlement.emergency.copernicus.eu/downloadWizard.php">GHSL 2025</a> at 1 km resolution. Larger dots indicate more residents. The headline country figure weights the change by the area of each temperature cell within the mapped boundary.</li>
         </ol>
-        <p>The 35 °C threshold is shared across countries. The maps use gridded air-temperature estimates and show where hot days overlap with residential population. Local heat vulnerability also depends on factors such as health, housing and access to cooling.</p>
+        <p>Read the legend on each map before comparing colour intensity across countries. The 35 °C threshold is shared, while the colour bands vary with the range of values. The maps cover gridded air temperature and residential population. Local heat vulnerability also depends on health, housing and access to cooling.</p>
+        <p><a href="https://github.com/kenancolak/urban-climate-notes/tree/ce5d946213231bf312aa29c75825cb84043dbd36/projects/so-where-is-it-hot/reproduction">Reproduce the 2026 atlas using the frozen cell counts and Python code</a>.</p>
       </section>
 
       <section aria-labelledby="countries">
