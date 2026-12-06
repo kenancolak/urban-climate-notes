@@ -10,3 +10,5 @@ A climate atlas of extreme heat and population exposure. Country pages compare t
 - [Italy · 2026](italy.md)
 - [Poland · 2026](poland.md)
 - Website route: `/research/so-where-is-it-hot/`
+
+[Reproduce the 2026 atlas](reproduction/README.md) with the frozen cell counts and Python renderer.
