@@ -1436,3 +1436,12 @@ h4 {
 .equal-land h3[id] {
   scroll-margin-top: 8rem;
 }
+
+.heat-atlas-map {
+  margin: 1.5rem 0;
+}
+
+.heat-atlas-map img {
+  display: block;
+  height: auto;
+}
