@@ -62,7 +62,12 @@ function App({ initialRoute }: AppProps) {
   const route = useRoute(initialRoute);
   const [language, setLanguage] = useState<Language>('en');
   useEffect(() => {
-    if (sessionStorage.getItem('site-language') === 'tr') setLanguage('tr');
+    try {
+      const saved = localStorage.getItem('site-language') ?? sessionStorage.getItem('site-language');
+      if (saved === 'tr') setLanguage('tr');
+    } catch {
+      // The default language is available when browser storage is blocked.
+    }
   }, []);
   const tr = language === 'tr';
   const label = (en: string, turkish: string) => tr ? turkish : en;
@@ -103,8 +108,8 @@ function App({ initialRoute }: AppProps) {
 
   return (
     <div className="site-shell">
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      <header className="site-header" onKeyDown={(event) => {
+      <a className="skip-link" lang={language} href="#main-content">{label('Skip to content', 'İçeriğe geç')}</a>
+      <header className="site-header" lang={language} onKeyDown={(event) => {
         if (event.key === 'Escape' && mobileMenuOpen) {
           setMobileMenuOpen(false);
           document.getElementById('menu-toggle')?.focus();
@@ -127,7 +132,7 @@ function App({ initialRoute }: AppProps) {
           <nav
             id="site-navigation"
             className={`site-navigation${mobileMenuOpen ? ' is-open' : ''}`}
-            aria-label="Main navigation"
+            aria-label={label('Main navigation', 'Ana menü')}
           >
             {navigation.map((item) => (
               <a
@@ -145,8 +150,12 @@ function App({ initialRoute }: AppProps) {
           <ThemeToggle />
           <button className="theme-toggle" type="button" lang={tr ? 'en' : 'tr'} onClick={() => {
             const next = tr ? 'en' : 'tr';
-            sessionStorage.setItem('site-language', next);
             setLanguage(next);
+            try {
+              localStorage.setItem('site-language', next);
+            } catch {
+              // Switching languages still works for the current page.
+            }
           }}>{tr ? 'EN' : 'TR'}</button>
         </div>
       </header>
@@ -169,27 +178,27 @@ function App({ initialRoute }: AppProps) {
         ) : route === '/methods' ? (
           <MethodsPage />
         ) : route === '/atlases' ? (
-          <AtlasesPage />
+          <AtlasesPage language={language} />
         ) : route === '/research/equal-people-unequal-land' ? (
           <EqualLand />
         ) : route === '/research/so-where-is-it-hot' ? (
-          <HeatAtlas />
+          <HeatAtlas language={language} />
         ) : route === '/research/so-where-is-it-hot/spain' ? (
-          <HeatAtlas country="spain" />
+          <HeatAtlas language={language} country="spain" />
         ) : route === '/research/so-where-is-it-hot/united-kingdom' ? (
-          <HeatAtlas country="united-kingdom" />
+          <HeatAtlas language={language} country="united-kingdom" />
         ) : route === '/research/so-where-is-it-hot/germany' ? (
-          <HeatAtlas country="germany" />
+          <HeatAtlas language={language} country="germany" />
         ) : route === '/research/so-where-is-it-hot/netherlands' ? (
-          <HeatAtlas country="netherlands" />
+          <HeatAtlas language={language} country="netherlands" />
         ) : route === '/research/so-where-is-it-hot/italy' ? (
-          <HeatAtlas country="italy" />
+          <HeatAtlas language={language} country="italy" />
         ) : route === '/research/so-where-is-it-hot/france' ? (
-          <HeatAtlas country="france" />
+          <HeatAtlas language={language} country="france" />
         ) : route === '/research/so-where-is-it-hot/poland' ? (
-          <HeatAtlas country="poland" />
+          <HeatAtlas language={language} country="poland" />
         ) : route === '/research' ? (
-          <ResearchPage />
+          <ResearchPage language={language} />
         ) : route === '/about' ? (
           <AcademicAbout />
         ) : route === '/cv' ? (
@@ -636,18 +645,23 @@ function MethodsPage() {
   );
 }
 
-function AtlasesPage() {
+function AtlasesPage({ language }: { language: Language }) {
+  const tr = language === 'tr';
   return (
-    <>
-      <PageIntro eyebrow="Research projects" title="Atlases" description="Explore country maps of population geography and extreme heat." />
+    <div lang={language}>
+      <PageIntro
+        eyebrow={tr ? 'Araştırma projeleri' : 'Research projects'}
+        title={tr ? 'Atlaslar' : 'Atlases'}
+        description={tr ? 'Nüfus coğrafyası ve aşırı sıcaklar üzerine ülke haritaları.' : 'Explore country maps of population geography and extreme heat.'}
+      />
       <EqualLandCard />
-      <HeatAtlasCard />
-    </>
+      <HeatAtlasCard language={language} />
+    </div>
   );
 }
 
-function ResearchPage() {
-  return <><PageIntro eyebrow="Research projects" title="Research" description="Urban climate, urban form and population geography." /><EqualLandCard /><HeatAtlasCard /><ProjectCards /><section className="prose-page" aria-labelledby="research-areas"><h2 id="research-areas">Research areas</h2><ul>{['Urban Climate', 'Urban Morphology', 'Remote Sensing', 'GIS and Spatial Analysis', 'Climate-Responsive Planning'].map(area => <li key={area}>{area}</li>)}</ul></section></>;
+function ResearchPage({ language }: { language: Language }) {
+  return <><PageIntro eyebrow="Research projects" title="Research" description="Urban climate, urban form and population geography." /><EqualLandCard /><HeatAtlasCard language={language} /><ProjectCards /><section className="prose-page" aria-labelledby="research-areas"><h2 id="research-areas">Research areas</h2><ul>{['Urban Climate', 'Urban Morphology', 'Remote Sensing', 'GIS and Spatial Analysis', 'Climate-Responsive Planning'].map(area => <li key={area}>{area}</li>)}</ul></section></>;
 }
 
 function NotFoundPage() {
