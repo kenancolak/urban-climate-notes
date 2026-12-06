@@ -1,12 +1,12 @@
 # Reproduce the 2026 heat atlas
 
-This release freezes the seven-country edition of **So, Where Is It Hot?** in atlas order: France, Germany, United Kingdom, Spain, Netherlands, Italy and Poland.
+This release freezes the eight-country edition of **So, Where Is It Hot?** in atlas order: Türkiye, France, Germany, United Kingdom, Spain, Netherlands, Italy and Poland.
 
 - **Threshold:** a day counts if the NASA POWER daily maximum 2 m air temperature is strictly greater than 35 °C.
 - **Comparison window:** 1 January–2 December 2026 in UTC. The 1991–2020 baseline uses the same month-day pairs with 29 February omitted.
 - **Maps:** 2026 counts, mean historical counts, and their difference. The lower panel adds 2025 GHSL residential population at 1 km. Marker 1 is the largest increase in days. Marker 2 is the highest 2026 count. Every tied maximum is retained.
-- **Geography:** temperature cells are clipped to Natural Earth boundaries in EPSG:3035. The national summary is weighted by clipped cell area. France covers metropolitan France including Corsica. The Netherlands covers its European territory. The Canary Islands have their own inset on the Spain map.
-- **Frozen inputs:** the seven JSON files in `data/` hold each included cell’s coordinates and annual exceedance counts. Their order is labelled by the `years` array. The boundaries and lake polygons used by the renderer are checked in as GeoJSON. The full GHSL raster is an external dependency.
+- **Geography:** temperature cells are clipped to Natural Earth boundaries in equal-area projections (EPSG:3035 for the original seven countries and an azimuthal equal-area projection centred on Türkiye for the Türkiye map). The national summary is weighted by clipped cell area. France covers metropolitan France including Corsica. The Netherlands covers its European territory. The Canary Islands have their own inset on the Spain map.
+- **Frozen inputs:** the eight JSON files in `data/` hold each included cell’s coordinates and annual exceedance counts. Their order is labelled by the `years` array. The boundaries and lake polygons used by the renderer are checked in as GeoJSON. The full GHSL raster is an external dependency.
 
 ## Run the release
 
