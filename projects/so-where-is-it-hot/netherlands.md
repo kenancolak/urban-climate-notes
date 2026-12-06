@@ -4,6 +4,6 @@ Across the European Netherlands, the area-weighted average rose from **0.05 days
 
 ## How to read the Netherlands map
 
-I counted days above 35 °C using [NASA POWER daily maximum 2 m air temperature](https://power.larc.nasa.gov/docs/services/api/temporal/daily/) on its 0.5° × 0.625° grid. Every year uses 1 January–2 December in UTC, excluding 29 February. The two count maps share a colour scale, with finer bands for small numbers of days. The population dots use [GHSL 2025](https://human-settlement.emergency.copernicus.eu/downloadWizard.php).
+I counted days above 35 °C using [NASA POWER daily maximum 2 m air temperature](https://power.larc.nasa.gov/docs/services/api/temporal/daily/) on its 0.5° × 0.625° grid. Every year uses 1 January–2 December in UTC, excluding 29 February. The two count maps share a colour scale, with finer bands for small numbers of days. The population dots use [GHSL 2025](https://human-settlement.emergency.copernicus.eu/downloadWizard.php). I aggregate the 1 km estimates into 5 km squares and size each dot in proportion to its estimated population. Clipped to the mapped boundary, GHSL adds up to 17.59 million residents. The [official CBS count](https://www.cbs.nl/en-gb/figures/detail/85510eng) was 18.04 million on 1 January 2025.
 
 The geographic scope is the European Netherlands. The national average weights each cell by its area within that mapped boundary. Temperatures are grid estimates, and the latest NASA POWER values are provisional.
