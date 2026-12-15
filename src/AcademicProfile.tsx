@@ -15,7 +15,7 @@ export function ThemeToggle() {
   return <button type="button" className="theme-toggle" aria-label={theme === 'dark' ? 'Use light mode' : 'Use dark mode'} onClick={() => {
     const next = theme === 'dark' ? 'light' : 'dark'; setTheme(next);
     try { localStorage.setItem('theme', next); } catch { /* Theme works without storage. */ }
-  }}>{theme === 'dark' ? 'Light' : 'Dark'}</button>;
+  }}>{theme === 'dark' ? '☀' : '☾'}</button>;
 }
 
 export function ProfileLinks() {

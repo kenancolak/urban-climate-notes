@@ -1,5 +1,6 @@
+import { profileLinks, contactEmail } from './profile';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
+import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as MapPointer } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import logo from '../images/urban-climate-notes-logo.jpg';
@@ -14,9 +15,11 @@ const baseUrl = import.meta.env.BASE_URL;
 
 const navigation = [
   { en: 'Research', tr: 'Araştırma', route: '/research' },
+  { en:'Publications', tr:'Yayınlar', route:'/research/#publications' },
   { en: 'Writing', tr: 'Yazılar', route: '/notes' },
   { en: 'Atlases', tr: 'Atlaslar', route: '/atlases' },
   { en: 'About', tr: 'Hakkımda', route: '/about' },
+  {en:'CV',tr:'CV',route:'/cv'}, {en:'Contact',tr:'İletişim',route:'/contact'},
 ];
 
 type Language = 'en' | 'tr';
@@ -117,7 +120,7 @@ function App({ initialRoute }: AppProps) {
       }}>
         <div className="header-inner">
           <a className="brand" href={routeHref('/')} aria-label="Kenan Çolak home">
-            <span className="brand-name">Kenan Çolak</span>
+            <span className="brand-name">Kenan Çolak, PhD</span>
           </a>
           <button
             id="menu-toggle"
@@ -139,7 +142,7 @@ function App({ initialRoute }: AppProps) {
                 key={item.route}
                 className={isNavigationActive(route, item.route) ? 'active' : ''}
                 aria-current={isNavigationActive(route, item.route) ? 'page' : undefined}
-                href={routeHref(item.route)}
+                href={item.route.includes('#') ? routeHref('/research')+'#publications' : routeHref(item.route)}
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {item[language]}
@@ -215,7 +218,7 @@ function App({ initialRoute }: AppProps) {
       </main>
 
       <footer className="site-footer">
-        <span>© 2026 Kenan Çolak</span>
+        <span>© 2026</span>
         <a href={routeHref('/notes')}>Urban Climate Notes · Research & evidence</a>
         <a href={routeHref('/today')}>Urban Climate Today</a>
         <a href={routeHref('/contact')}>{label('Contact', 'İletişim')}</a>
@@ -330,7 +333,7 @@ function Search() {
 
   return (
     <div className="search-wrap" ref={searchRef}>
-      <form className={`search-form${isOpen ? ' is-open' : ''}`} role="search" onSubmit={(event) => event.preventDefault()}>
+      <form className={`search-form${isOpen ? ' is-open' : ''}`} role="search" onClick={e=>{if(e.target===e.currentTarget) inputRef.current?.focus()}} onSubmit={(event) => event.preventDefault()}>
         <svg className="search-icon" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="10.8" cy="10.8" r="6.6" />
           <path d="m16 16 4.1 4.1" />
@@ -416,6 +419,59 @@ function Search() {
   );
 }
 
+function Publication({tr}:{tr:boolean}) {
+  return <section className="pub">
+    <div><strong className="ey">{tr?'Seçili yayın':'Selected publication'}</strong><br/><em>Urban Climate · 2026</em></div>
+    <h2><a href={paper}>Urban–forest land surface temperature change under stability and purity constraints: Antalya, 2017–2025</a></h2>
+    <a href={paper}>{tr?'Makaleyi oku':'Read article'}</a>
+  </section>;
+}
+const paper='https://doi.org/10.1016/j.uclim.2026.103249';
+function Current({tr}:{tr:boolean}) {
+  return <section className="ongoing"><h2 className="ey">{tr?'Devam eden araştırmalar':'Current research'}</h2><div>
+  {[
+    tr?['Hollanda','Tarım ve sanayi alanlarının konuta dönüşümü yüzey sıcaklığını nasıl değiştiriyor?']:['Netherlands','How does converting farmland and industrial sites to housing change surface temperatures?'],
+    tr?['İsviçre','Basel’de kısa süreli yaya sayımları yağışlı günlerdeki değişimi yakalıyor mu?']:['Switzerland','Do short pedestrian counts capture changes in foot traffic on rainy days in Basel?'],
+    tr?['Akdeniz','Antik kentlerde ısıl maruziyet ölçümleri referans alanına ne kadar duyarlı?']:['Mediterranean','How sensitive are estimates of heat exposure at archaeological sites to the choice of reference area?']
+  ].map(([name,q])=><article key={name}><h3>{name}</h3>{q}</article>)}
+  </div></section>;
+}
+// Row-major GeoTIFF cells. Zero marks water in this cloud-free crop.
+function TemperatureMap({ tr, large, url, title, expand }: { expand?: () => void; tr: boolean; large?: boolean; url: string; title: string }) {
+  const [grid, setGrid] = useState<DataView | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [point, setPoint] = useState<number[] | null>(null);
+  useEffect(() => {
+    if (!point || grid || failed) return;
+    let active = true;
+    temperatureGrid ??= fetch(baseUrl + 'atlas/antalya-20260813-c10.bin').then(async r => {
+      if (!r.ok || !r.body) throw Error();
+      const data = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      if (data.byteLength !== 1200 * 630 * 2) throw Error();
+      return new DataView(data);
+    });
+    temperatureGrid.then(data => { if(active) setGrid(data); }, () => { if(active) setFailed(true); });
+    return () => { active = false; };
+  }, [!!point, grid, failed]);
+  const [x,y] = point ?? [0,0];
+  const v = grid?.getUint16(2 * (1200*y+x), true);
+  const value = failed ? (tr ? 'Veri yüklenemedi' : 'Data unavailable') : v === undefined ? '…' : v === 0 ? (tr ? 'Su yüzeyi' : 'Water surface') : ((v+300)/10).toFixed(1).replace('.',tr?',':'.') + ' °C';
+  function locate(e: MapPointer<HTMLImageElement>) {
+    const r = e.currentTarget.getBoundingClientRect();
+    setPoint([Math.max(0, Math.min(1199,Math.floor((e.clientX-r.left)*1200/r.width))),Math.max(0,Math.min(629,Math.floor((e.clientY-r.top)*630/r.height)))]);
+  }
+  return <span className="thermal" onPointerLeave={e=>{if(e.pointerType==='mouse') setPoint(null)}}>
+    <img src={url} width="1200" height="630" alt={title} onClick={e=>{if((e.nativeEvent as PointerEvent).pointerType==='mouse') expand?.()}} onPointerDown={locate} onPointerMove={e=>{if(e.pointerType!=='touch') locate(e)}}
+      tabIndex={large?0:undefined} onKeyDown={e=>{
+        const delta: Record<string,number[]> = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+        const d=delta[e.key]; if(!d) return;
+        e.preventDefault(); setPoint([Math.min(1199,Math.max(0,(point?x:600)+d[0])),Math.min(629,Math.max(0,(point?y:315)+d[1]))]);
+      }} />
+    {point && <><i style={{left:(x+.5)/12+'%',top:(y+.5)/6.3+'%'}}/><b aria-live="polite" style={{left:Math.min(80,Math.max(20,x/12))+'%',top:y/6.3+'%',transform:y<130?'translate(-50%,14px)':'translate(-50%,calc(-100% - 14px))'}}>{value}</b></>}
+  </span>;
+}
+let temperatureGrid: Promise<DataView> | undefined;
+
 function HomePage({ language }: { language: Language }) {
   const tr = language === 'tr';
   const mapDialog = useRef<HTMLDialogElement>(null);
@@ -426,24 +482,24 @@ function HomePage({ language }: { language: Language }) {
     <div className="editorial-home" lang={language}>
       <section className="editorial-hero">
         <div>
-          <h1>Kenan Çolak</h1>
-          <p className="editorial-subtitle">{tr ? 'Kentsel iklim ve planlama' : 'Urban climate and planning'}</p>
-          <p className="editorial-intro">{tr
-            ? 'Kentlerin nasıl değiştiğini ve bu değişimin yüzey sıcaklığına nasıl yansıdığını inceliyorum.'
-            : 'I study how cities change and how those changes affect land surface temperature.'}</p>
-          <a className="primary-action" href={routeHref('/research')}>{tr ? 'Araştırmalarım' : 'Explore my research'}</a>
-          <a className="editorial-cv" href={routeHref('/cv')}>CV</a>
+          <p className="ey">{tr?'Şehir plancısı ve araştırmacı':'Urban planner & researcher'}</p>
+          <h1>{tr?'Kentsel İklim ve Mekânsal Planlama':'Urban Climate and Spatial Planning'}</h1>
+          <p>{tr?'Kentlerin fiziksel yapısı ve arazi kullanımı değiştiğinde yüzey sıcaklıkları nasıl değişiyor? Bu sorunun planlama kararları açısından ne anlama geldiğini araştırıyorum.':'I study how changes in urban form and land use shape surface temperatures and what that means for planning decisions.'}</p>
+          <p>{tr?'Uydu gözlemleri, mekânsal analiz ve makine öğrenmesiyle farklı kentlerdeki değişimi zaman içinde izliyorum.':'I use satellite observations, spatial analysis and machine learning to track these changes across cities and over time.'}</p>
+          <div className="actions"><a className="primary-action" href={routeHref('/research')}>{tr?'Araştırmalarım':'View research'}</a><a href={routeHref('/research')+'#publications'}>{tr?'Yayınlar':'Publications'}</a><a href={routeHref('/cv')}>CV</a></div>
+          <div className="actions links">{profileLinks.map(l=>l.url && <a key={l.label} href={l.url}>{l.label}</a>)}<a href={'mailto:'+contactEmail}>{tr?'E-posta':'Email'}</a></div>
         </div>
         <figure>
+          <TemperatureMap expand={()=>mapDialog.current?.showModal()} tr={tr} url={mapUrl} title={mapTitle}/>
           <button className="lst-open" type="button" onClick={() => mapDialog.current?.showModal()} aria-haspopup="dialog">
-            <img src={mapUrl} width="1200" height="630" alt={mapTitle} />
             <span>{tr ? 'Haritayı büyüt ve yöntemi incele' : 'Enlarge map and view method'}</span>
           </button>
-          <figcaption>{caption}</figcaption>
+          <figcaption>{caption}<br/>{tr?'Piksel sıcaklığı için üzerine gelin veya dokunun.':'Hover or tap for surface temperature.'}</figcaption>
           <dialog ref={mapDialog} className="lst-dialog" aria-labelledby="lst-title">
             <button type="button" onClick={() => mapDialog.current?.close()}>{tr ? 'Kapat' : 'Close'} ×</button>
             <h2 id="lst-title">{mapTitle}</h2>
-            <a href={mapUrl}><img src={mapUrl} width="1200" height="630" alt={mapTitle} /></a>
+            <TemperatureMap tr={tr} large url={mapUrl} title={mapTitle}/>
+            <small>{tr?'Sıcaklığı görmek için harita üzerinde gezinin, dokunun veya ok tuşlarını kullanın.':'Hover, tap or use the arrow keys to inspect surface temperatures.'} <a href={mapUrl}>{tr?'Tam boyut':'Full size'}</a></small>
             <div className="lst-key"><span>≤35</span><span>40</span><span>45</span><span>50</span><span>≥55 °C</span></div>
             <p>{caption} · 11:34 TRT</p>
             <h3>{tr ? 'Haritayı nasıl hazırladım?' : 'How I made this map'}</h3>
@@ -454,16 +510,21 @@ function HomePage({ language }: { language: Language }) {
           </dialog>
         </figure>
       </section>
-      <section className="editorial-updates" aria-label={tr ? 'Yazılar' : 'Writing'}>
-        <article>
-          <p>{tr ? 'Son haber' : 'Latest news'}</p>
-          <h2><a href={routeHref('/today/austin-reflective-pavements')}>{tr ? 'Sokakları mı, insanları mı serinletiyoruz?' : 'Are We Cooling Streets or People?'}</a></h2>
-        </article>
-        <article>
-          <p>{tr ? 'Okuma notları' : 'Reading notes'}</p>
-          <h2><a href={routeHref('/notes')}>{tr ? 'Kentsel İklim Notları' : 'Urban Climate Notes'}</a></h2>
-        </article>
-      </section>
+      <Publication tr={tr}/><Current tr={tr}/>
+      <div className="home-grid">
+        <section><h2>{tr?'Akademik gelişmeler':'Academic updates'}</h2>
+        <p>{tr?'Kasım 2026 · Antalya çalışmamız ':'November 2026 · Our Antalya study appeared in '}<a href={paper}>Urban Climate</a>{tr?' dergisinde yayımlandı.':'.'}</p>
+        <p>{tr?'Temmuz 2026 · Akdeniz Üniversitesinde Şehir ve Bölge Planlama doktoramı tamamladım.':'July 2026 · I completed my PhD in Urban and Regional Planning at Akdeniz University.'}</p></section>
+        <section><h2>{tr?'Yazılar ve yorumlar':'Writing & commentary'}</h2>
+        <p><a href={routeHref('/today/austin-reflective-pavements')}>{tr?'Sokakları mı, insanları mı serinletiyoruz?':'Are We Cooling Streets or People?'}</a></p>
+        <a href={routeHref('/notes')}>Urban Climate Notes</a> · <a href={routeHref('/today')}>Urban Climate Today</a></section>
+        <section><h2>{tr?'Atlaslar ve açık araştırma':'Atlases & open research'}</h2>
+        <p><a href={routeHref('/research/so-where-is-it-hot')}>So, Where Is It Hot?</a></p>
+        <a href={routeHref('/research/equal-people-unequal-land')}>Equal People, Unequal Land</a> · <a href="https://github.com/kenancolak">GitHub</a></section>
+        <section><h2>{tr?'Araştırma işbirlikleri':'Research collaboration'}</h2>
+        <p>{tr?'Avrupa ve Akdeniz kentlerinde arazi kullanımı, kent morfolojisi ve sıcağa maruz kalma üzerine karşılaştırmalı çalışmalar için işbirliğine açığım.':'I welcome collaborations comparing land use, urban form and heat exposure across European and Mediterranean cities.'}</p>
+        <a href={'mailto:'+contactEmail}>{contactEmail}</a></section>
+      </div>
     </div>
   );
 }
@@ -678,7 +739,11 @@ function AtlasesPage({ language }: { language: Language }) {
 }
 
 function ResearchPage({ language }: { language: Language }) {
-  return <><PageIntro eyebrow="Research projects" title="Research" description="Urban climate, urban form and population geography." /><EqualLandCard /><HeatAtlasCard language={language} /><ProjectCards /><section className="prose-page" aria-labelledby="research-areas"><h2 id="research-areas">Research areas</h2><ul>{['Urban Climate', 'Urban Morphology', 'Remote Sensing', 'GIS and Spatial Analysis', 'Climate-Responsive Planning'].map(area => <li key={area}>{area}</li>)}</ul></section></>;
+  const tr=language==='tr';
+  return <><PageIntro eyebrow={tr?'Araştırma alanları':'Research areas'} title={tr?'Araştırmalar':'Research'} description={tr?'Kentsel iklim, kent morfolojisi ve arazi kullanımı, mekânsal planlama ve erişilebilirlik.':'Urban climate, urban morphology and land use, spatial planning and accessibility.'}/>
+  <section id="publications" style={{scrollMarginTop:140}}><h2>{tr?'Hakemli yayınlar':'Peer-reviewed publications'}</h2><Publication tr={tr}/><p><a href="https://doi.org/10.31407/ijees12.428">The use of Geographic Information Systems in preventing illegal excavations for the destruction of cultural heritage</a> · IJEES, 2022</p><a href={routeHref('/cv')}>{tr?'Akademik özgeçmiş':'Academic CV'}</a></section>
+  <Current tr={tr}/><section><h2>{tr?'Yöntemler ve veriler':'Methods & data'}</h2><p>{tr?'Antalya’da Landsat yüzey sıcaklıklarını Sentinel-2 arazi örtüsü verileriyle birlikte inceliyorum. Zaman içindeki değişimi karşılaştırmak için rastgele orman sınıflandırmasıyla belirlediğim alanlardan özelliklerini koruyanları seçiyorum. Basel’de ise saatlik yaya sayımlarını hava koşullarıyla eşleştiriyorum.':'In Antalya, I combine Landsat surface temperatures with Sentinel-2 land cover data. I use random forest classification to identify areas that retain their land cover over time. In Basel, I match hourly pedestrian counts with weather observations.'}</p></section><h2>{tr?'Araştırma projeleri':'Research projects'}</h2><ProjectCards />
+  <h2>{tr?'Açık araştırma ve atlaslar':'Open research & atlases'}</h2><a href="https://github.com/kenancolak">GitHub</a><HeatAtlasCard language={language}/><EqualLandCard /></>;
 }
 
 function NotFoundPage() {
