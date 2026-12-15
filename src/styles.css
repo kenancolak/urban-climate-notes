@@ -1445,3 +1445,12 @@ h4 {
   display: block;
   height: auto;
 }
+
+.lst-open { display:block; width:100%; padding:0; border:0; background:none; color:inherit; text-align:left; cursor:zoom-in; font:inherit; }
+.lst-open span {display:inline-block;margin-top:.55rem;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
+.lst-dialog {width:min(1050px,94vw);max-height:90dvh;overflow:auto;box-sizing:border-box;border:0;padding:clamp(14px,3vw,32px);background:#f8f7f3;color:#17283b;line-height:1.55;overflow-wrap:anywhere}
+.lst-dialog::backdrop {background:#071927b8}
+.lst-dialog button {float:right;position:sticky;top:0;background:#214c47;color:white;cursor:pointer;border:0;padding:.65rem}
+.lst-dialog h2 {font-size:clamp(18px,3vw,30px);margin:0 0 1rem;color:inherit}
+.lst-dialog a,.lst-dialog h3,.lst-dialog p {color:inherit}
+.lst-key {margin-top:12px;display:flex;justify-content:space-between;font-size:.85rem;padding-top:13px;background:linear-gradient(90deg,#0b0724,#66166e,#cc4248,#fca50a,#f9fb9d) top/100% 10px no-repeat}

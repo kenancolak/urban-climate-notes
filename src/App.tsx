@@ -418,6 +418,10 @@ function Search() {
 
 function HomePage({ language }: { language: Language }) {
   const tr = language === 'tr';
+  const mapDialog = useRef<HTMLDialogElement>(null);
+  const mapUrl = baseUrl + 'atlas/antalya-lst-20260813.webp';
+  const mapTitle = tr ? 'Antalya · Arazi yüzey sıcaklığı' : 'Antalya · Land surface temperature';
+  const caption = (tr ? 'Antalya · 13 Ağustos 2026' : 'Antalya · 13 August 2026') + ' · Landsat 9 · 35–55 °C';
   return (
     <div className="editorial-home" lang={language}>
       <section className="editorial-hero">
@@ -431,12 +435,23 @@ function HomePage({ language }: { language: Language }) {
           <a className="editorial-cv" href={routeHref('/cv')}>CV</a>
         </div>
         <figure>
-          <a href={`${baseUrl}atlas/antalya-surface-temperature-2026.webp`}>
-            <img src={`${baseUrl}atlas/antalya-surface-temperature-2026.webp`} width="1200" height="738"
-              alt={tr ? 'Antalya kent merkezi ve çevresinin Landsat yüzey sıcaklığı haritası' : 'Landsat land surface temperature map of central Antalya and surroundings'} />
-          </a>
-          <div className="editorial-scale" aria-hidden="true" />
-          <figcaption>{tr ? 'Antalya · 13 Ağustos 2026' : 'Antalya · 13 August 2026'} · Landsat 9 · 35–55 °C</figcaption>
+          <button className="lst-open" type="button" onClick={() => mapDialog.current?.showModal()} aria-haspopup="dialog">
+            <img src={mapUrl} width="1200" height="630" alt={mapTitle} />
+            <span>{tr ? 'Haritayı büyüt ve yöntemi incele' : 'Enlarge map and view method'}</span>
+          </button>
+          <figcaption>{caption}</figcaption>
+          <dialog ref={mapDialog} className="lst-dialog" aria-labelledby="lst-title">
+            <button type="button" onClick={() => mapDialog.current?.close()}>{tr ? 'Kapat' : 'Close'} ×</button>
+            <h2 id="lst-title">{mapTitle}</h2>
+            <a href={mapUrl}><img src={mapUrl} width="1200" height="630" alt={mapTitle} /></a>
+            <div className="lst-key"><span>≤35</span><span>40</span><span>45</span><span>50</span><span>≥55 °C</span></div>
+            <p>{caption} · 11:34 TRT</p>
+            <h3>{tr ? 'Haritayı nasıl hazırladım?' : 'How I made this map'}</h3>
+            <p>{tr ? 'Antalya merkezi ve çevresini kapsayan 36 × 18,9 km’lik alanı Landsat 9 Collection 2 Level-2 görüntüsünden kestim. ST_B10 bandındaki değerleri aşağıdaki formülle Celsius derecesine çevirdim. Harita, uydu geçişi sırasındaki arazi yüzey sıcaklığını gösteriyor. Hava sıcaklığı bu ölçümden farklı olabilir.' : 'I cropped a Landsat 9 Collection 2 Level-2 scene to a 36 × 18.9 km area around central Antalya. I converted the digital numbers in the ST_B10 band to degrees Celsius using the formula below. The map shows land surface temperature at the time of overpass. Air temperature can differ.'}</p>
+            <code>°C = ST_B10 × 0.00341802 + 149 − 273.15</code>
+            <p>{tr ? 'QA_PIXEL bandıyla bulut, genişletilmiş bulut, sirüs, bulut gölgesi, kar ve eksik verileri maskeledim. Su yüzeylerini açık maviyle gösterdim. 35 °C ve altı ile 55 °C ve üzeri ölçeğin uç renklerini paylaşır.' : 'I used QA_PIXEL to mask clouds, dilated clouds, cirrus, cloud shadows, snow and missing data. Water appears in light blue. Values at or below 35 °C and at or above 55 °C use the respective end colours.'}</p>
+            <small>LC09_L2SP_178034_20260813_20260815_02_T1 · <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature">USGS Landsat Surface Temperature</a></small>
+          </dialog>
         </figure>
       </section>
       <section className="editorial-updates" aria-label={tr ? 'Yazılar' : 'Writing'}>
