@@ -348,6 +348,7 @@ def render(slug, population, target, data_dir):
         fontsize=8.3, color=MUTED)
     put(.065, .027, "The 30-year baseline excludes 29 February. The 2026 series includes provisional NASA POWER data.",
         fontsize=8.3, color=MUTED)
+    put(.935, .070, "Prepared by Kenan Çolak", fontsize=9.5, fontweight="bold", ha="right", color=MUTED)
     fig.savefig(target, dpi=200, facecolor=PAPER)
     plt.close(fig)
     return stats
