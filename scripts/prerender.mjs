@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import React from 'react';
@@ -10,6 +11,13 @@ const baseUrl = '/';
 const outputDir = path.resolve('dist');
 const manifestPath = path.join(outputDir, '.vite', 'manifest.json');
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+// Keep the original mark inside the central square of wide social previews.
+const previewPath = 'urban-climate-notes-share-v2.png';
+const mark = await sharp('images/urban-climate-notes-logo.jpg')
+  .resize(560, 504, { fit: 'inside' }).png().toBuffer();
+await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#fcf9f0' } })
+  .composite([{ input: mark, gravity: 'centre' }])
+  .png().toFile(path.join(outputDir, previewPath));
 const vite = await createServer({
   configFile: path.resolve('vite.config.ts'),
   server: { middlewareMode: true },
@@ -42,7 +50,7 @@ function resolveAssetUrl(assetUrl) {
 function withPageMetadata(template, seo, route, html, schema) {
   const canonicalUrl = `${siteUrl}${route === '/' ? '/' : `${route}/`}`;
   const imageUrl = new URL(
-    resolveAssetUrl(seo.image || `${baseUrl}images/urban-climate-notes-logo.jpg`),
+    seo.image ? resolveAssetUrl(seo.image) : `${baseUrl}${previewPath}`,
     siteOrigin,
   ).href;
   let document = template
@@ -109,7 +117,7 @@ try {
           '@type': 'Article',
           headline: seo.title,
           description: seo.description,
-          image: new URL(resolveAssetUrl(seo.image || `${baseUrl}images/urban-climate-notes-logo.jpg`), siteOrigin).href,
+          image: new URL(seo.image ? resolveAssetUrl(seo.image) : `${baseUrl}${previewPath}`, siteOrigin).href,
           datePublished: seo.publishedTime.slice(0, 10),
           ...(seo.modifiedTime ? { dateModified: seo.modifiedTime } : {}),
           author: { '@type': 'Person', '@id': `${siteUrl}/#person`, name: seo.author, url: `${siteUrl}/` },
