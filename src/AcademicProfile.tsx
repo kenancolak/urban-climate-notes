@@ -77,7 +77,8 @@ function CVItems({ items }: { items: CVItem[] }) {
     if (Array.isArray(item)) return <ul key={index}>{item.map(bullet => <li key={bullet.text}>{bullet.text}</li>)}</ul>;
     if (item.kind === 'heading') return <h3 key={index}>{item.text}</h3>;
     if (item.kind === 'entry') return <div className="cv-entry" key={index}><p><strong>{item.text}</strong></p>{item.detail && <p className="cv-detail">{item.detail}</p>}</div>;
-    return <p key={index}>{item.text}{item.text.includes('https://doi.org/10.31407/ijees12.428') && <> <a href="https://doi.org/10.31407/ijees12.428">Article DOI</a></>}</p>;
+    const doi = item.text.match(/https:\/\/doi\.org\/\S+$/)?.[0];
+    return <p key={index}>{doi ? <>{item.text.slice(0, -doi.length)}<a href={doi} style={{overflowWrap:'anywhere'}}>{doi}</a></> : item.text}</p>;
   });
 }
 

@@ -51,23 +51,23 @@
     ]
   },
   {
-    "title": "Publications and manuscripts",
+    "title": "Peer-reviewed publications",
     "items": [
       {
         "kind": "heading",
-        "text": "Peer-reviewed article"
+        "text": "Urban Climate · 2026 · First and corresponding author"
+      },
+      {
+        "kind": "add",
+        "text": "Çolak, K., & Gençel, Z. (2026). Urban–forest land surface temperature change under stability and purity constraints: Antalya, 2017–2025. Urban Climate, 70, 103249. https://doi.org/10.1016/j.uclim.2026.103249"
+      },
+      {
+        "kind": "heading",
+        "text": "International Journal of Ecosystems and Ecology Science · 2022"
       },
       {
         "kind": "add",
         "text": "Çolak, K., Kepenek, E., Gençel, Z., & Ertugay, K. (2022). The use of Geographic Information Systems in preventing illegal excavations for the destruction of cultural heritage. International Journal of Ecosystems and Ecology Science, 12(4), 235-244. https://doi.org/10.31407/ijees12.428"
-      },
-      {
-        "kind": "heading",
-        "text": "Manuscript under review"
-      },
-      {
-        "kind": "add",
-        "text": "Çolak, K., & Gençel, Z. Urban-Forest Land Surface Temperature Change under Stability and Purity Constraints: Antalya, 2017-2025. Urban Climate. First and corresponding author."
       }
     ]
   },
