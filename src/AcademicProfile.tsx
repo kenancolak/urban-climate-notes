@@ -1,7 +1,8 @@
+import {Service, Timeline, WorkNav} from './AcademicWork';
 import { EqualLandCard } from './EqualLand';
 import cvSections from './cv-content.json';
 import { useEffect, useState } from 'react';
-import { academicService, availability, biography, contactEmail, cvUrl, identity, legalQualification, profileLinks, projects, researchPractice, writingProject, musicInterests } from './profile';
+import { availability, biography, contactEmail, cvUrl, identity, legalQualification, profileLinks, projects, researchPractice, writingProject, musicInterests } from './profile';
 
 export function ThemeToggle() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
@@ -52,14 +53,13 @@ function AcademicCredentials() {
   return <>
     <section aria-labelledby="research-practice"><h2 id="research-practice">Research and professional practice</h2><p>{researchPractice}</p></section>
     <section aria-labelledby="legal-qualification"><h2 id="legal-qualification">Legal qualification</h2><p>{legalQualification}</p></section>
-    <section aria-labelledby="academic-service"><h2 id="academic-service">Academic service and invited contributions</h2><ul>{academicService.map(item => <li key={item}>{item}</li>)}</ul></section>
     <section aria-labelledby="writing-project"><h2 id="writing-project">Emerging writing project</h2><p>{writingProject}</p></section>
     <section aria-labelledby="music-interests"><h2 id="music-interests">Music and cultural interests</h2><p>{musicInterests}</p></section>
   </>;
 }
 
-export function AcademicAbout() {
-  return <><header className="page-intro"><p className="eyebrow">About</p><h1>Kenan Çolak</h1><p>Urban and regional planner and urban climate researcher.</p></header><div className="prose-page"><p>{biography}</p><AcademicCredentials /><p><a className="text-link" href="/cv/">Curriculum vitae</a></p><h2>Academic collaboration</h2><p>{availability}</p><a className="text-link" href="/contact/">Contact →</a><h2>About the notes</h2><p>An independent research and science communication project created by Kenan Çolak.</p><a className="text-link" href="/notes/">Explore the notes →</a></div></>;
+export function AcademicAbout({tr}:{tr:boolean}) {
+  return <><header className="page-intro"><p className="eyebrow">About</p><h1>Kenan Çolak</h1><p>Urban and regional planner and urban climate researcher.</p></header><WorkNav tr={tr}/><div className="prose-page"><p>{biography}</p><Timeline tr={tr}/><Service tr={tr}/><AcademicCredentials /><p><a className="text-link" href="/cv/">Curriculum vitae</a></p><h2>Academic collaboration</h2><p>{availability}</p><a className="text-link" href="/contact/">Contact →</a><h2>About the notes</h2><p>An independent research and science communication project created by Kenan Çolak.</p><a className="text-link" href="/notes/">Explore the notes →</a></div></>;
 }
 
 type CVItem = (typeof cvSections)[number]['items'][number];
@@ -82,9 +82,10 @@ function CVItems({ items }: { items: CVItem[] }) {
   });
 }
 
-export function CVPage() {
-  return <><header className="page-intro"><p className="eyebrow">Academic profile</p><h1>Curriculum vitae</h1><p>Last updated: October 2026</p></header><div className="prose-page cv-page">
+export function CVPage({tr}:{tr:boolean}) {
+  return <><header className="page-intro"><p className="eyebrow">Academic profile</p><h1>Curriculum vitae</h1><p>Updated December 2026</p></header><div className="prose-page cv-page">
     {cvUrl && <a className="primary-action" href={cvUrl} download>Download CV</a>}
+    <WorkNav tr={tr}/>
     {cvSections.map(section => <section key={section.title} aria-labelledby={`cv-${section.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
       <h2 id={`cv-${section.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{section.title}</h2>
       <CVItems items={section.items} />

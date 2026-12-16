@@ -183,6 +183,8 @@ export function slugify(text: string) {
 }
 
 export const sectionSearchContent = [
+  { title: 'PhD thesis · Antalya', href:'/research/thesis', description:'Stable urban and forest surfaces in Antalya, 2017–2025. Doctoral research at Akdeniz University by Kenan Çolak.', content:'Doctoral thesis surface urban heat island morphology Landsat Antalya doktora tezi kararlı çekirdekler' },
+  { title: 'Research locations', href:'/research/locations', description:'Explore selected studies in Türkiye, Canada, Switzerland and the Netherlands.', content:'Map Antalya Metro Vancouver Utrecht Ede Gouda Eindhoven Basel araştırma haritası' },
   { title: 'Are We Cooling Streets or People?', href: '/today/austin-reflective-pavements', description: 'Austin’s reflective pavement trial raises questions about surface temperature, pedestrian comfort and how cities measure climate adaptation.', content: 'Austin Texas reflective pavement asphalt urban heat surface temperature air temperature thermal comfort Antalya December 2026' },
   { title: 'Copenhagen: The Cost of Living in a Safer City', href: '/today/copenhagen-climate-adaptation-housing-costs', description: 'A Copenhagen housing study examines how climate adaptation and sewer infrastructure costs could affect rents, raising questions about urban density, housing affordability and climate justice.', content: 'Copenhagen Denmark Hørgården housing rent climate adaptation stormwater drainage urban morphology climate justice November 2026' },
   {

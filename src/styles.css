@@ -1529,3 +1529,21 @@ h4 {
 .explorer{padding-bottom:2rem}
 .equal-land h3,.heat-atlas h3,#usa{scroll-margin-top:130px}
 @media(min-width:1101px){.site-navigation{gap:clamp(.45rem,1vw,1rem)}.site-navigation a{font-size:.86rem}.header-inner{flex-wrap:wrap}}
+
+.work-page{max-width:800px;margin:2.7rem auto 4rem;font-size:1.09rem}
+.work-page.locations{max-width:1040px}
+.work-page h1{font-size:clamp(2.1rem,4.1vw,3.45rem);line-height:1.09;letter-spacing:-.035em;margin:.5em 0}
+.work-page h2,.work-section h2{font-size:clamp(1.7rem,3vw,2.1rem);margin:1.5em 0 .5em}
+.work-page .lead{font-size:1.16rem}
+.work-result{display:flex;align-items:center;gap:1.4rem;padding:1.5rem;background:var(--paper);border-left:4px solid var(--green);margin:1.6rem 0}
+.work-result strong{font:2.3rem var(--serif);color:var(--green-dark);flex-shrink:0}
+.work-page figure{margin:1.6rem 0}
+.work-page figure img{background:white;width:100%;height:auto}
+.work-page figcaption,.work-page small{font-size:.92rem;color:var(--muted)}
+.work-links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1rem 0 1.3rem;font-size:.94rem}
+.work-links a,.work-page a,.work-section a{text-underline-offset:4px;text-decoration:underline}
+.work-section,#current{scroll-margin-top:130px}
+.work-section ol{list-style:none;padding:0;margin:1.5rem 0}
+.work-section li{display:grid;grid-template-columns:7rem 1fr;border-top:1px solid var(--line);gap:1rem;padding:1rem 0}
+.work-section li strong{color:var(--green-dark)}
+@media(max-width:700px){.work-result{align-items:start;flex-direction:column;gap:.8rem}.work-section li{grid-template-columns:1fr;gap:.35rem}.work-page{margin:2rem 0}.work-page.locations svg{min-height:100px}}

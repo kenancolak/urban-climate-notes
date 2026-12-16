@@ -1,3 +1,4 @@
+import {Locations, Thesis, WorkNav} from './AcademicWork';
 import Resources, { Cite, Collaboration } from './Resources';
 import Explorer from './Explorer';
 import { profileLinks, contactEmail } from './profile';
@@ -204,6 +205,10 @@ function App({ initialRoute }: AppProps) {
           <HeatAtlas language={language} country="france" />
         ) : route === '/research/so-where-is-it-hot/poland' ? (
           <HeatAtlas language={language} country="poland" />
+        ) : route === '/research/thesis' ? (
+          <Thesis tr={tr}/>
+        ) : route === '/research/locations' ? (
+          <Locations tr={tr}/>
         ) : route === '/research' ? (
           <ResearchPage language={language} />
         ) : route === '/collaboration' ? (
@@ -211,9 +216,9 @@ function App({ initialRoute }: AppProps) {
         ) : route === '/resources' ? (
           <Resources tr={tr}/>
         ) : route === '/about' ? (
-          <AcademicAbout />
+          <AcademicAbout tr={tr} />
         ) : route === '/cv' ? (
-          <CVPage />
+          <CVPage tr={tr} />
         ) : route === '/contact' ? (
           <ContactPage />
         ) : route === '/' ? (
@@ -434,7 +439,7 @@ function Publication({tr}:{tr:boolean}) {
 }
 const paper='https://doi.org/10.1016/j.uclim.2026.103249';
 function Current({tr}:{tr:boolean}) {
-  return <section className="ongoing"><h2 className="ey">{tr?'Devam eden araştırmalar':'Current research'}</h2><div>
+  return <section className="ongoing" id="current"><h2 className="ey">{tr?'Devam eden araştırmalar':'Current research'}</h2><div>
   {[
     tr?['Hollanda','Tarım ve sanayi alanlarının konuta dönüşümü yüzey sıcaklığını nasıl değiştiriyor?']:['Netherlands','How does converting farmland and industrial sites to housing change surface temperatures?'],
     tr?['İsviçre','Basel’de kısa süreli yaya sayımları yağışlı günlerdeki değişimi yakalıyor mu?']:['Switzerland','Do short pedestrian counts capture changes in foot traffic on rainy days in Basel?'],
@@ -516,7 +521,7 @@ function HomePage({ language }: { language: Language }) {
           </dialog>
         </figure>
       </section>
-      <Publication tr={tr}/><Current tr={tr}/>
+      <Publication tr={tr}/><div className="work-links"><a href="/research/thesis/">{tr?"Doktora tezi":"PhD thesis"}</a><a href="/research/locations/">{tr?"Araştırma haritası":"Research map"}</a><a href="/files/Kenan_Colak_Academic_Profile.pdf">{tr?"Tek sayfalık profil":"One-page profile"} · PDF</a></div><Current tr={tr}/>
       <div className="home-grid">
         <section><h2>{tr?'Akademik gelişmeler':'Academic updates'}</h2>
         <p>{tr?'Kasım 2026 · Antalya çalışmamız ':'November 2026 · Our Antalya study appeared in '}<a href={paper}>Urban Climate</a>{tr?' dergisinde yayımlandı.':'.'}</p>
@@ -748,6 +753,7 @@ function AtlasesPage({ language }: { language: Language }) {
 function ResearchPage({ language }: { language: Language }) {
   const tr=language==='tr';
   return <><PageIntro eyebrow={tr?'Araştırma alanları':'Research areas'} title={tr?'Araştırmalar':'Research'} description={tr?'Kentsel iklim, kent morfolojisi ve arazi kullanımı, mekânsal planlama ve erişilebilirlik.':'Urban climate, urban morphology and land use, spatial planning and accessibility.'}/>
+  <WorkNav tr={tr}/>
   <section id="publications" style={{scrollMarginTop:140}}><h2>{tr?'Hakemli yayınlar':'Peer-reviewed publications'}</h2><Publication tr={tr}/><Cite tr={tr}/><p><a href="https://doi.org/10.31407/ijees12.428">The use of Geographic Information Systems in preventing illegal excavations for the destruction of cultural heritage</a> · IJEES, 2022</p><Cite tr={tr} index={1}/><a href={routeHref('/cv')}>{tr?'Akademik özgeçmiş':'Academic CV'}</a></section>
   <Current tr={tr}/><section><h2>{tr?'Yöntemler ve veriler':'Methods & data'}</h2><p>{tr?'Antalya’da Landsat yüzey sıcaklıklarını Sentinel-2 arazi örtüsü verileriyle birlikte inceliyorum. Zaman içindeki değişimi karşılaştırmak için rastgele orman sınıflandırmasıyla belirlediğim alanlardan özelliklerini koruyanları seçiyorum. Basel’de ise saatlik yaya sayımlarını hava koşullarıyla eşleştiriyorum.':'In Antalya, I combine Landsat surface temperatures with Sentinel-2 land cover data. I use random forest classification to identify areas that retain their land cover over time. In Basel, I match hourly pedestrian counts with weather observations.'}</p></section><h2>{tr?'Araştırma projeleri':'Research projects'}</h2><ProjectCards />
   <h2>{tr?'Açık araştırma ve atlaslar':'Open research & atlases'}</h2><a href="https://github.com/kenancolak">GitHub</a><HeatAtlasCard language={language}/><EqualLandCard /></>;
