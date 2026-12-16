@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as MapPointer } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import logo from '../images/urban-climate-notes-logo.jpg';
 import { AcademicAbout, CVPage, ContactPage, ProjectCards, ThemeToggle } from './AcademicProfile';
 import { UrbanClimateTodayAustin, UrbanClimateTodayCopenhagen, UrbanClimateTodayArticle, UrbanClimateTodayFinanceUpdate, UrbanClimateTodayArchive } from './UrbanClimateToday';
 import { getArticleMarkdown, getHeadings, getSeoForRoute, notes, publicationDate, sectionSearchContent, slugify } from './content';
@@ -93,7 +92,7 @@ function App({ initialRoute }: AppProps) {
     const seo = getSeoForRoute(route);
     const title = seo.title;
     const description = seo.description;
-    const image = seo.image || logo;
+    const image = seo.image || baseUrl + 'urban-climate-notes-share-v2.png';
     document.title = `${title} | Kenan Çolak`;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', `${title} | Kenan Çolak`);
