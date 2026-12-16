@@ -31,12 +31,8 @@
     "file": "assets/united-kingdom-2026-fRFVlD5s.webp",
     "src": "images/heat-atlas/united-kingdom-2026.webp"
   },
-  "images/urban-climate-notes-logo.jpg": {
-    "file": "assets/urban-climate-notes-logo-BLDI6r94.jpg",
-    "src": "images/urban-climate-notes-logo.jpg"
-  },
   "index.html": {
-    "file": "assets/index-Dnpq4n1O.js",
+    "file": "assets/index-BuulKmbD.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -44,7 +40,6 @@
       "assets/index-CtbQySqJ.css"
     ],
     "assets": [
-      "assets/urban-climate-notes-logo-BLDI6r94.jpg",
       "assets/turkiye-2026-Cu6NY9KF.webp",
       "assets/spain-2026-dccI9qb7.webp",
       "assets/united-kingdom-2026-fRFVlD5s.webp",
