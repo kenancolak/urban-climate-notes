@@ -1,3 +1,4 @@
+const editions = [['turkiye','Türkiye','Turkiye'],['austria','Austria','Austria'],['belgium','Belgium','Belgium'],['portugal','Portugal','Portugal'],['switzerland','Switzerland','Switzerland'],['usa','United States','USA'],['canada','Canada','Canada'],['mexico','Mexico','Mexico']];
 const atlasPath = import.meta.env.BASE_URL + 'atlas/';
 const sourceUrl = 'https://github.com/kenancolak/urban-climate-notes/tree/main/projects/equal-people-unequal-land';
 
@@ -59,7 +60,7 @@ export function EqualLandCard({ featured = false }: { featured?: boolean }) {
     <article className={featured ? 'atlas-card atlas-card-featured' : 'atlas-card atlas-card-research'}>
       <div className="atlas-card-copy">
         <h2><a href={href}>Equal People, Unequal Land</a></h2>
-        <p>How much land does each quarter of a country’s population occupy? Explore the seven country maps.</p>
+        <p>How much land does each quarter of a country’s population occupy? Explore 15 country maps.</p>
         <a className="text-link" href={href}>Explore the atlas <span aria-hidden="true">→</span></a>
       </div>
       <img className="atlas-card-map" src={atlasPath + 'Poland_2025_Population.webp'} width={1080} height={1350}
@@ -79,12 +80,13 @@ export default function EqualLand() {
       <p><a href="#method">Method</a> · <a href={sourceUrl}>Python code on GitHub</a></p>
       <nav aria-label="Country maps" className="equal-land-country-links">
         {countries.map(({ id, name }) => <a key={id} href={`#${id}`}>{name}</a>)}
+        {editions.map(([id,n])=><a key={id} href={'#'+id}>{n}</a>)}
       </nav>
       <section aria-labelledby="method">
         <h2 id="method">How the atlas is made</h2>
         <p>The method applies a problem from discrete geometry called <a href="https://www.maths.ed.ac.uk/~v1ranick/papers/matousek1x.pdf">mass equipartition</a>. Here the mass is modelled population. Two perpendicular lines divide that population into four equal shares. We then measure how much of the country lies in each sector. Administrative regions play no role in drawing the lines.</p>
         <ol>
-          <li><strong>Prepare the population and boundary.</strong> The population maps use <a href="https://hub.worldpop.org/geodata/listing?id=136">WorldPop Global2 R2025A v1</a>, the constrained, UN-adjusted population counts for 2025 at approximately 1 km resolution, and the <a href="https://www.geoboundaries.org/api">geoBoundaries gbOpen ADM0</a> country boundary. We keep source cells whose centres fall inside the boundary and aggregate their population into 1 km squares on a country-centred Lambert azimuthal equal-area grid. The map reports the share of source raster population retained.</li>
+          <li><strong>Prepare the population and boundary.</strong> The original seven European maps use <a href="https://hub.worldpop.org/geodata/listing?id=136">WorldPop Global2 R2025A v1</a>, the constrained, UN-adjusted population counts for 2025 at approximately 1 km resolution, and the <a href="https://www.geoboundaries.org/api">geoBoundaries gbOpen ADM0</a> country boundary. We keep source cells whose centres fall inside the boundary and aggregate their population into 1 km squares on a country-centred Lambert azimuthal equal-area grid. The map reports the share of source raster population retained.</li>
           <li><strong>Find the intersection and angle.</strong> For each trial angle, we place each line at the population-weighted median in its perpendicular direction. Each line then divides the population in half. We rotate the pair until each of the four sectors approaches 25%. The code scans a coarser grid, then refines candidate angles on the 1 km grid. When a line crosses a square, we allocate its population in proportion to the area on each side. We accept a maximum deviation of 0.10 percentage points and prefer the solution closest to the projection axes among those found.</li>
           <li><strong>Measure areas and distances.</strong> We clip each sector to the country outline. Area shares use that polygon as the denominator and may include inland water. The largest share divided by the smallest gives the area ratio. G is the area centroid, P is the population-weighted centroid, and Q is the lines’ intersection. We report distances on the WGS84 ellipsoid. The grid angle describes the lines’ rotation. The compass bearing describes the direction from G to Q, measured clockwise from north.</li>
           <li><strong>Read the trade compass.</strong> The companion graphic ranks partners by recorded bilateral goods imports plus exports in 2025, using <a href="https://comtrade.un.org/en/api-docs">UN Comtrade</a>. A spoke points from G toward the centre of the partner’s largest mapped landmass in <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Its length represents trade value. A similar direction by itself provides no evidence that trade shaped the population pattern.</li>
@@ -108,6 +110,10 @@ export default function EqualLand() {
             </div>
           </section>
         ))}
+        {editions.map(([id,n,file])=><section key={id}><h3 id={id}>{n} · 2025</h3>
+          <a href={atlasPath+file+'-quarters.webp'}><img loading="lazy" src={atlasPath+file+'-quarters.webp'} alt={n+' population quarters, mapped area shares and trade partners'}/></a>
+          {['USA','Canada'].includes(file)&&<a href={atlasPath+file+'-regions.webp'}>{file==='USA'?'Texas & California':'British Columbia & Ontario'} · Regional maps</a>}
+        </section>)}
       </section>
     </article>
   );

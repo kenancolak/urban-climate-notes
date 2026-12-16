@@ -207,6 +207,12 @@ export const sectionSearchContent = [
       'Satellite-derived land surface temperature measures the thermal state of the Earth surface and is not the same as air temperature. Meteorological observations measure atmospheric conditions close to the surface and are essential for human thermal exposure. Urban heat island describes the temperature difference between urban environments and less urbanized surroundings. Remote sensing sources include Landsat, Sentinel-2, MODIS and ECOSTRESS. Google Earth Engine processes large satellite archives. Urban form influences solar exposure, shading, ventilation, heat storage, surface properties and vegetation. Long-term comparisons require stable, comparable areas.',
   },
   {
+    title:'Research collaboration', href:'/collaboration', description:'Joint research on land use, urban heat and pedestrian activity.', content:'Research collaboration urban climate partnership postdoc işbirliği',
+  },
+  {
+    title:'Research resources', href:'/resources', description:'Urban climate datasets, methods, code and interactive tools.', content:'LST NDVI NDMI SUHI datasets readings terminology citations BibTeX RIS collaboration glossary kaynaklar sözlük',
+  },
+  {
     title: 'Atlases',
     href: '/atlases',
     description: 'Explore country maps of population geography and extreme heat.',
@@ -269,7 +275,7 @@ export const sectionSearchContent = [
   {
     title: 'Equal People, Unequal Land',
     href: '/research/equal-people-unequal-land',
-    description: 'A population atlas with four equal-population sectors per country. Read the method and explore seven European countries.',
+    description: 'A population atlas with four equal-population sectors per country. Read the method and explore 15 countries.',
     content: 'Population geography atlas WorldPop equal population sectors spatial concentration France Germany Netherlands United Kingdom Italy Spain Poland trade compass Python GitHub',
   },
   {

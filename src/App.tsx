@@ -1,3 +1,5 @@
+import Resources, { Cite, Collaboration } from './Resources';
+import Explorer from './Explorer';
 import { profileLinks, contactEmail } from './profile';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as MapPointer } from 'react';
@@ -16,6 +18,7 @@ const navigation = [
   { en: 'Research', tr: 'Araştırma', route: '/research' },
   { en:'Publications', tr:'Yayınlar', route:'/research/#publications' },
   { en: 'Writing', tr: 'Yazılar', route: '/notes' },
+  { en:'Resources',tr:'Kaynaklar',route:'/resources' },
   { en: 'Atlases', tr: 'Atlaslar', route: '/atlases' },
   { en: 'About', tr: 'Hakkımda', route: '/about' },
   {en:'CV',tr:'CV',route:'/cv'}, {en:'Contact',tr:'İletişim',route:'/contact'},
@@ -203,6 +206,10 @@ function App({ initialRoute }: AppProps) {
           <HeatAtlas language={language} country="poland" />
         ) : route === '/research' ? (
           <ResearchPage language={language} />
+        ) : route === '/collaboration' ? (
+          <Collaboration tr={tr}/>
+        ) : route === '/resources' ? (
+          <Resources tr={tr}/>
         ) : route === '/about' ? (
           <AcademicAbout />
         ) : route === '/cv' ? (
@@ -522,7 +529,7 @@ function HomePage({ language }: { language: Language }) {
         <a href={routeHref('/research/equal-people-unequal-land')}>Equal People, Unequal Land</a> · <a href="https://github.com/kenancolak">GitHub</a></section>
         <section><h2>{tr?'Araştırma işbirlikleri':'Research collaboration'}</h2>
         <p>{tr?'Avrupa ve Akdeniz kentlerinde arazi kullanımı, kent morfolojisi ve sıcağa maruz kalma üzerine karşılaştırmalı çalışmalar için işbirliğine açığım.':'I welcome collaborations comparing land use, urban form and heat exposure across European and Mediterranean cities.'}</p>
-        <a href={'mailto:'+contactEmail}>{contactEmail}</a></section>
+        <a href={routeHref('/collaboration')}>{tr?'İşbirliği alanları':'Collaboration interests'}</a> · <a href={'mailto:'+contactEmail}>{contactEmail}</a></section>
       </div>
     </div>
   );
@@ -731,6 +738,7 @@ function AtlasesPage({ language }: { language: Language }) {
         title={tr ? 'Atlaslar' : 'Atlases'}
         description={tr ? 'Nüfus coğrafyası ve aşırı sıcaklar üzerine ülke haritaları.' : 'Explore country maps of population geography and extreme heat.'}
       />
+      <Explorer tr={tr}/>
       <EqualLandCard />
       <HeatAtlasCard language={language} />
     </div>
@@ -740,7 +748,7 @@ function AtlasesPage({ language }: { language: Language }) {
 function ResearchPage({ language }: { language: Language }) {
   const tr=language==='tr';
   return <><PageIntro eyebrow={tr?'Araştırma alanları':'Research areas'} title={tr?'Araştırmalar':'Research'} description={tr?'Kentsel iklim, kent morfolojisi ve arazi kullanımı, mekânsal planlama ve erişilebilirlik.':'Urban climate, urban morphology and land use, spatial planning and accessibility.'}/>
-  <section id="publications" style={{scrollMarginTop:140}}><h2>{tr?'Hakemli yayınlar':'Peer-reviewed publications'}</h2><Publication tr={tr}/><p><a href="https://doi.org/10.31407/ijees12.428">The use of Geographic Information Systems in preventing illegal excavations for the destruction of cultural heritage</a> · IJEES, 2022</p><a href={routeHref('/cv')}>{tr?'Akademik özgeçmiş':'Academic CV'}</a></section>
+  <section id="publications" style={{scrollMarginTop:140}}><h2>{tr?'Hakemli yayınlar':'Peer-reviewed publications'}</h2><Publication tr={tr}/><Cite tr={tr}/><p><a href="https://doi.org/10.31407/ijees12.428">The use of Geographic Information Systems in preventing illegal excavations for the destruction of cultural heritage</a> · IJEES, 2022</p><Cite tr={tr} index={1}/><a href={routeHref('/cv')}>{tr?'Akademik özgeçmiş':'Academic CV'}</a></section>
   <Current tr={tr}/><section><h2>{tr?'Yöntemler ve veriler':'Methods & data'}</h2><p>{tr?'Antalya’da Landsat yüzey sıcaklıklarını Sentinel-2 arazi örtüsü verileriyle birlikte inceliyorum. Zaman içindeki değişimi karşılaştırmak için rastgele orman sınıflandırmasıyla belirlediğim alanlardan özelliklerini koruyanları seçiyorum. Basel’de ise saatlik yaya sayımlarını hava koşullarıyla eşleştiriyorum.':'In Antalya, I combine Landsat surface temperatures with Sentinel-2 land cover data. I use random forest classification to identify areas that retain their land cover over time. In Basel, I match hourly pedestrian counts with weather observations.'}</p></section><h2>{tr?'Araştırma projeleri':'Research projects'}</h2><ProjectCards />
   <h2>{tr?'Açık araştırma ve atlaslar':'Open research & atlases'}</h2><a href="https://github.com/kenancolak">GitHub</a><HeatAtlasCard language={language}/><EqualLandCard /></>;
 }

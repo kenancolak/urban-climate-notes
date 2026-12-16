@@ -1509,3 +1509,23 @@ h4 {
 @media(min-width:1101px){.search-wrap:not(:focus-within) .search-form{position:relative;cursor:pointer}.search-wrap:not(:focus-within) input{position:absolute;inset:0;width:100%;height:100%;opacity:0}}
 .lst-dialog small{display:block;margin-top:.7rem}
 .home-grid a:hover,.pub a:hover{text-decoration:underline}
+
+.resources{padding:2.4rem 0;max-width:960px;margin:auto}
+.resources h1{font-size:clamp(2.4rem,5vw,4rem);margin:.25em 0}
+.resources h2{font-size:2rem}
+.resources h3{font-size:1.45rem;margin-bottom:0}
+.resources section{border-top:1px solid var(--line);padding:1.25rem 0;scroll-margin-top:90px}
+.atlas-bar{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.4rem;padding:.9rem 0}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:1rem;margin:1.3rem 0}
+.shelf>div{background:var(--paper);border-top:2px solid var(--green);padding:1rem}
+.shelf p{margin:.4rem 0}
+.resources a,.atlas-bar a,.explorer a{text-decoration:underline;text-underline-offset:3px}
+.resources input,.atlas-bar :is(button,select){background:var(--paper);border:1px solid var(--line-strong);padding:.4rem .7rem;color:var(--ink);max-width:100%;font:inherit}
+.atlas-bar input{width:7rem}
+.atlas-bar button,.citations summary{cursor:pointer}
+.atlas-bar button[aria-pressed=true]{background:#215249;color:white}
+.atlas-bar output,.atlas-bar strong{font:1.65rem var(--serif);color:var(--ink)}
+.citations{margin:.8rem 0;overflow-wrap:anywhere;color:var(--green-dark)}
+.explorer{padding-bottom:2rem}
+.equal-land h3,.heat-atlas h3,#usa{scroll-margin-top:130px}
+@media(min-width:1101px){.site-navigation{gap:clamp(.45rem,1vw,1rem)}.site-navigation a{font-size:.86rem}.header-inner{flex-wrap:wrap}}

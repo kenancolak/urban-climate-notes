@@ -185,6 +185,7 @@ export default function HeatAtlas({ country, language }: { country?: string; lan
           {countries.map(({ slug, name }) => (
             <a key={slug} href={`#${slug}`}>{tr ? heatAtlasTurkishCountries[slug].name : name}</a>
           ))}
+          <a href="#usa">{tr?"ABD":"United States"}</a>
         </nav>
         {countries.map(({ slug, name, year, map, summary }) => {
           const translation = tr ? heatAtlasTurkishCountries[slug] : undefined;
@@ -204,6 +205,9 @@ export default function HeatAtlas({ country, language }: { country?: string; lan
             </section>
           );
         })}
+        <section><h3 id="usa">{tr?'ABD':'United States'} · 2026</h3>
+        <p>{tr?'Her yıl 1 Ocak–2 Aralık arasında 35 °C’yi aşan günler.':'Days above 35 °C from 1 January to 2 December in each year.'}</p>
+        {['heat','states'].map((k,i)=><a key={k} href={'/atlas/usa-'+k+'.webp'}><img loading="lazy" src={'/atlas/usa-'+k+'.webp'} alt={i?'Texas & California · 2026':'United States · 2026 vs 1991–2020'}/></a>)}</section>
       </section>
     </article>
   );
