@@ -35,9 +35,9 @@ function Lab({tr}:{tr:boolean}){
  <p>{tr?'Örnek değerleri değiştirin. SUHI için kent sıcaklığını sabit tutup referansı 37’den 40 °C’ye çıkarın. Fark nasıl değişiyor?':'Try changing the reference from 37 to 40 °C while holding urban temperature fixed. How does the surface contrast change?'}</p>
  <div className="atlas-bar">{lab.map(([n,,,u,w],j)=><button key={n} aria-pressed={i===j} onClick={()=>{pick(j);A(String(u));B(String(w))}}>{n}</button>)}</div>
  <div className="atlas-bar"><label>{tr&&i===3?'Kent °C':lab[i][1]} <input type="number" step="any" value={a} onChange={e=>A(e.target.value)}/></label>
- {i!==0&&<label>{tr&&i===3?'Referans °C':lab[i][2]} <input type="number" step="any" value={b} onChange={e=>B(e.target.value)}/></label>}
+ {i!==0&&<label>{tr&&i===1?'Kırmızı':tr&&i===3?'Referans °C':lab[i][2]} <input type="number" step="any" value={b} onChange={e=>B(e.target.value)}/></label>}
  <output>{ok?v.toFixed(i===3||i===0?1:3).replace('.',tr?',':'.')+(i===3||i===0?' °C':''):(tr?'Girdileri kontrol edin':'Check inputs')}</output></div>
- <code>{lab[i][5]}</code><p>{[
+ <code>{tr?lab[i][5].replaceAll('Red','Kırmızı').replace('Urban − Reference','Kent − Referans').replaceAll('.',','):lab[i][5]}</code><p>{[
  tr?'Yalnızca Landsat 8/9 Collection 2 Level-2 geçerli ST_B10 değerleri.':'Use only valid Landsat 8/9 Collection 2 Level-2 ST_B10 values.',
  tr?'0–1 aralığında yansıtım girin. Toplam sıfır olamaz.':'Enter reflectance from 0 to 1. The sum must be positive.',
  tr?'Aynı çözünürlükte 0–1 yansıtım değerleri kullanın.':'Use reflectances from 0 to 1 on a common grid.',

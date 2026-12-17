@@ -1,10 +1,11 @@
+import cvTR from './cv-tr.json';
 import {Service, Timeline, WorkNav} from './AcademicWork';
 import { EqualLandCard } from './EqualLand';
 import cvSections from './cv-content.json';
 import { useEffect, useState } from 'react';
 import { availability, biography, contactEmail, cvUrl, identity, legalQualification, profileLinks, projects, researchPractice, writingProject, musicInterests } from './profile';
 
-export function ThemeToggle() {
+export function ThemeToggle({tr=false}:{tr?:boolean}) {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   useEffect(() => {
     try {
@@ -13,7 +14,7 @@ export function ThemeToggle() {
     } catch { setTheme(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
   }, []);
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
-  return <button type="button" className="theme-toggle" aria-label={theme === 'dark' ? 'Use light mode' : 'Use dark mode'} onClick={() => {
+  return <button type="button" className="theme-toggle" aria-label={tr?(theme==='dark'?'Açık temaya geç':'Koyu temaya geç'):theme === 'dark' ? 'Use light mode' : 'Use dark mode'} onClick={() => {
     const next = theme === 'dark' ? 'light' : 'dark'; setTheme(next);
     try { localStorage.setItem('theme', next); } catch { /* Theme works without storage. */ }
   }}>{theme === 'dark' ? '☀' : '☾'}</button>;
@@ -59,7 +60,7 @@ function AcademicCredentials() {
 }
 
 export function AcademicAbout({tr}:{tr:boolean}) {
-  return <><header className="page-intro"><p className="eyebrow">About</p><h1>Kenan Çolak</h1><p>Urban and regional planner and urban climate researcher.</p></header><WorkNav tr={tr}/><div className="prose-page"><p>{biography}</p><Timeline tr={tr}/><Service tr={tr}/><AcademicCredentials /><p><a className="text-link" href="/cv/">Curriculum vitae</a></p><h2>Academic collaboration</h2><p>{availability}</p><a className="text-link" href="/contact/">Contact →</a><h2>About the notes</h2><p>An independent research and science communication project created by Kenan Çolak.</p><a className="text-link" href="/notes/">Explore the notes →</a></div></>;
+  return <><header className="page-intro"><p className="eyebrow">About</p><h1>Kenan Çolak</h1><p>Urban and regional planner and urban climate researcher.</p></header><WorkNav tr={tr}/><div className="prose-page"><p>{biography}</p><Timeline tr={tr}/><Service tr={tr}/><AcademicCredentials /><p><a className="text-link" href="/cv/">{tr?"Özgeçmiş":"Curriculum vitae"}</a></p><h2>Academic collaboration</h2><p>{availability}</p><a className="text-link" href="/contact/">Contact →</a><h2>About the notes</h2><p>An independent research and science communication project created by Kenan Çolak.</p><a className="text-link" href="/notes/">Explore the notes →</a></div></>;
 }
 
 type CVItem = (typeof cvSections)[number]['items'][number];
@@ -83,10 +84,10 @@ function CVItems({ items }: { items: CVItem[] }) {
 }
 
 export function CVPage({tr}:{tr:boolean}) {
-  return <><header className="page-intro"><p className="eyebrow">Academic profile</p><h1>Curriculum vitae</h1><p>Updated December 2026</p></header><div className="prose-page cv-page">
-    {cvUrl && <a className="primary-action" href={cvUrl} download>Download CV</a>}
+  return <><header className="page-intro"><p className="eyebrow">{tr?"Akademik profil":"Academic profile"}</p><h1>{tr?"Özgeçmiş":"Curriculum vitae"}</h1><p>{tr?"Son güncelleme · Aralık 2026":"Updated December 2026"}</p></header><div className="prose-page cv-page">
+    {cvUrl && <a className="primary-action" href={tr?"/files/Kenan_Colak_CV_TR.pdf":cvUrl} download>{tr?"Özgeçmişi indir":"Download CV"}</a>}
     <WorkNav tr={tr}/>
-    {cvSections.map(section => <section key={section.title} aria-labelledby={`cv-${section.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
+    {(tr?cvTR:cvSections).map(section => <section key={section.title} aria-labelledby={`cv-${section.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
       <h2 id={`cv-${section.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{section.title}</h2>
       <CVItems items={section.items} />
     </section>)}

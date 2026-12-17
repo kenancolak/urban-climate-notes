@@ -9,7 +9,7 @@ export function WorkNav({tr}:{tr:boolean}){
  <a href="/research/locations/">{tr?'Araştırma haritası':'Research map'}</a>
  <a href="/about/#timeline">{tr?'Zaman çizelgesi':'Timeline'}</a>
  <a href="/about/#academic-service">{tr?'Akademik katkılar':'Academic service'}</a>
- <a href={pdf}>{tr?'Tek sayfalık profil':'One-page profile'} · PDF</a>
+ <a href={tr?"/files/Kenan_Colak_Academic_Profile_TR.pdf":pdf}>{tr?'Tek sayfalık profil':'One-page profile'} · PDF</a>
  </nav>
 }
 export function Thesis({tr}:{tr:boolean}){

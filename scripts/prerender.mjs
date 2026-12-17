@@ -104,13 +104,14 @@ function escapeHtml(value) {
 try {
   const { default: App } = await vite.ssrLoadModule('/src/App.tsx');
   const { notes, sectionSearchContent, getSeoForRoute } = await vite.ssrLoadModule('/src/content.ts');
+  const {turkish,localLink} = await vite.ssrLoadModule('/src/WritingTR.tsx');
   const routes = ['/', '/notes', ...sectionSearchContent.map((page) => page.href), ...notes.map((note) => `/notes/${note.slug}`)];
   const template = await readFile(path.join(outputDir, 'index.html'), 'utf8');
   const sitemapEntries = [];
 
   for (const route of routes) {
     const seo = getSeoForRoute(route);
-    const markup = renderToString(React.createElement(App, { initialRoute: route }));
+    const markup = renderToString(React.createElement(App, { initialRoute: route, initialLanguage:'en' }));
     const schema = (route.startsWith('/notes/') || route.startsWith('/today/'))
       ? {
           '@context': 'https://schema.org',
@@ -141,7 +142,27 @@ try {
       ? path.join(outputDir, 'index.html')
       : path.join(outputDir, route.slice(1), 'index.html');
     await mkdir(path.dirname(outputPath), { recursive: true });
-    await writeFile(outputPath, document);
+    const enUrl=siteUrl+(route==='/'?'/':route+'/');
+    const trPath=route==='/'?'/tr':'/tr'+route;
+    const trUrl=siteUrl+trPath+'/';
+    const alternate='<link rel="alternate" hreflang="en" href="'+enUrl+'" /><link rel="alternate" hreflang="tr" href="'+trUrl+'" />';
+    if (!turkish[route]) {
+      await writeFile(outputPath,document);
+    } else {
+      const [title,description]=turkish[route];
+      const trMarkup=renderToString(React.createElement(App,{initialRoute:route,initialLanguage:'tr'}))
+        .replace(/<a ([^>]+)>/g,(tag,attrs)=>attrs.includes('data-original')?tag:
+          tag.replace(/href="(\/[^"]*)"/,(_,href)=>'href="'+localLink(href)+'"'));
+      const trSchema={...schema,name:title,headline:title,description,url:trUrl,inLanguage:'tr'};
+      if(trSchema.mainEntityOfPage) trSchema.mainEntityOfPage=trUrl;
+      const trDoc=withPageMetadata(template,{...seo,title,description},trPath,trMarkup,trSchema)
+        .replace('<html lang="en"','<html lang="tr"').replace('</head>',alternate+'</head>');
+      const trFile=path.join(outputDir,trPath.slice(1),'index.html');
+      await mkdir(path.dirname(trFile),{recursive:true});
+      await writeFile(trFile,trDoc);
+      await writeFile(outputPath,document.replace('</head>',alternate+'</head>'));
+      sitemapEntries.push('  <url><loc>'+trUrl+'</loc></url>');
+    }
     sitemapEntries.push(`  <url><loc>${siteUrl}${route === '/' ? '/' : `${route}/`}</loc></url>`);
     console.log(`Pre-rendered ${route}`);
   }

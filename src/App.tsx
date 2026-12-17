@@ -1,3 +1,5 @@
+import {AboutTR,ContactTR,ProjectsTR,MethodsTR} from './PagesTR';
+import {WritingTR, turkish, localLink, normalize} from './WritingTR';
 import {Locations, Thesis, WorkNav} from './AcademicWork';
 import Resources, { Cite, Collaboration } from './Resources';
 import Explorer from './Explorer';
@@ -10,7 +12,7 @@ import { AcademicAbout, CVPage, ContactPage, ProjectCards, ThemeToggle } from '.
 import { UrbanClimateTodayAustin, UrbanClimateTodayCopenhagen, UrbanClimateTodayArticle, UrbanClimateTodayFinanceUpdate, UrbanClimateTodayArchive } from './UrbanClimateToday';
 import { getArticleMarkdown, getHeadings, getSeoForRoute, notes, publicationDate, sectionSearchContent, slugify } from './content';
 import type { Note } from './content';
-import EqualLand, { EqualLandCard } from './EqualLand';
+import EqualLand, { EqualLandCard, PopulationTR } from './EqualLand';
 import HeatAtlas, { HeatAtlasCard } from './HeatAtlas';
 
 const baseUrl = import.meta.env.BASE_URL;
@@ -33,7 +35,7 @@ function getBrowserRoute() {
     : undefined;
   if (hashRoute) return hashRoute;
 
-  const pathname = window.location.pathname;
+  const pathname = window.location.pathname.replace(/^\/tr(?=\/|$)/,'');
   const route = pathname.startsWith(baseUrl)
     ? pathname.slice(baseUrl.length)
     : pathname.replace(/^\/+/, '');
@@ -61,20 +63,12 @@ function routeHref(route: string) {
 }
 
 type AppProps = {
-  initialRoute?: string;
+  initialRoute?: string; initialLanguage?:Language;
 };
 
-function App({ initialRoute }: AppProps) {
+function App({ initialRoute, initialLanguage }: AppProps) {
   const route = useRoute(initialRoute);
-  const [language, setLanguage] = useState<Language>('en');
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('site-language') ?? sessionStorage.getItem('site-language');
-      if (saved === 'tr') setLanguage('tr');
-    } catch {
-      // The default language is available when browser storage is blocked.
-    }
-  }, []);
+  const language = initialLanguage ?? (typeof window !== 'undefined' && /^\/tr(\/|$)/.test(window.location.pathname)?'tr':'en');
   const tr = language === 'tr';
   const label = (en: string, turkish: string) => tr ? turkish : en;
 
@@ -93,9 +87,25 @@ function App({ initialRoute }: AppProps) {
     : undefined;
 
   useEffect(() => {
+    if(!tr && window.location.pathname==='/'){
+      try {
+        if(localStorage.getItem('site-language')==='tr'){
+          window.location.replace('/tr/'+window.location.search+window.location.hash);
+          return;
+        }
+      } catch { /* URL navigation also works without storage. */ }
+    }
     const seo = getSeoForRoute(route);
-    const title = seo.title;
-    const description = seo.description;
+    const [title,description] = (tr && turkish[route]) || [seo.title,seo.description];
+    document.documentElement.lang=language;
+    function localize(){
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]:not([href^="/tr/"]):not([data-original])').forEach(a=>{
+        const href=a.getAttribute('href')!;
+        if(localLink(href)!==href)a.setAttribute('href',localLink(href));
+      });
+    }
+    const observer=new MutationObserver(localize);
+    if(tr){localize(); observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']});}
     const image = seo.image || baseUrl + 'urban-climate-notes-share-v2.png';
     document.title = `${title} | Kenan Çolak`;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
@@ -108,9 +118,10 @@ function App({ initialRoute }: AppProps) {
       document.head.append(imageMeta);
     }
     imageMeta.content = new URL(image, 'https://www.kenancolak.com').href;
-    document.querySelector('meta[property="og:url"]')?.setAttribute('content', `https://www.kenancolak.com${route === '/' ? '/' : `${route}/`}`);
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://www.kenancolak.com${route === '/' ? '/' : `${route}/`}`);
-  }, [article, route]);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', `https://www.kenancolak.com${tr?"/tr":""}${route === '/' ? '/' : `${route}/`}`);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://www.kenancolak.com${tr?"/tr":""}${route === '/' ? '/' : `${route}/`}`);
+    return ()=>observer.disconnect();
+  }, [article, route,tr,language]);
 
   return (
     <div className="site-shell">
@@ -122,7 +133,7 @@ function App({ initialRoute }: AppProps) {
         }
       }}>
         <div className="header-inner">
-          <a className="brand" href={routeHref('/')} aria-label="Kenan Çolak home">
+          <a className="brand" href={routeHref('/')} aria-label={tr?"Kenan Çolak ana sayfa":"Kenan Çolak home"}>
             <span className="brand-name">Kenan Çolak, PhD</span>
           </a>
           <button
@@ -152,22 +163,17 @@ function App({ initialRoute }: AppProps) {
               </a>
             ))}
           </nav>
-          <Search />
-          <ThemeToggle />
+          <Search tr={tr}/>
+          <ThemeToggle tr={tr}/>
           <button className="theme-toggle" type="button" lang={tr ? 'en' : 'tr'} onClick={() => {
-            const next = tr ? 'en' : 'tr';
-            setLanguage(next);
-            try {
-              localStorage.setItem('site-language', next);
-            } catch {
-              // Switching languages still works for the current page.
-            }
+            try{ localStorage.setItem('site-language',tr?'en':'tr') } catch { /* URL carries the language. */ }
+            window.location.assign((tr?'':'/tr')+routeHref(route)+window.location.search+window.location.hash);
           }}>{tr ? 'EN' : 'TR'}</button>
         </div>
       </header>
 
       <main id="main-content" className="page-container">
-        {article ? (
+        {tr && (article || route==='/notes' || (route.startsWith('/today') && turkish[route])) ? <WritingTR route={route}/> : article ? (
           <ArticlePage note={article} />
         ) : route === '/notes' ? (
           <NotesPage />
@@ -182,11 +188,11 @@ function App({ initialRoute }: AppProps) {
         ) : route === '/today' ? (
           <UrbanClimateTodayArchive />
         ) : route === '/methods' ? (
-          <MethodsPage />
+          tr?<MethodsTR/>:<MethodsPage />
         ) : route === '/atlases' ? (
           <AtlasesPage language={language} />
         ) : route === '/research/equal-people-unequal-land' ? (
-          <EqualLand />
+          tr?<PopulationTR/>:<EqualLand />
         ) : route === '/research/so-where-is-it-hot' ? (
           <HeatAtlas language={language} />
         ) : route === '/research/so-where-is-it-hot/turkiye' ? (
@@ -216,22 +222,22 @@ function App({ initialRoute }: AppProps) {
         ) : route === '/resources' ? (
           <Resources tr={tr}/>
         ) : route === '/about' ? (
-          <AcademicAbout tr={tr} />
+          tr?<AboutTR/>:<AcademicAbout tr={tr} />
         ) : route === '/cv' ? (
           <CVPage tr={tr} />
         ) : route === '/contact' ? (
-          <ContactPage />
+          tr?<ContactTR/>:<ContactPage />
         ) : route === '/' ? (
           <HomePage language={language} />
         ) : (
-          <NotFoundPage />
+          tr?<PageIntro eyebrow="404" title="Sayfa bulunamadı" description="Üst menüden bir bölüm seçebilir veya sitede arama yapabilirsiniz."/>:<NotFoundPage />
         )}
       </main>
 
       <footer className="site-footer">
         <span>© 2026</span>
-        <a href={routeHref('/notes')}>Urban Climate Notes · Research & evidence</a>
-        <a href={routeHref('/today')}>Urban Climate Today</a>
+        <a href={routeHref('/notes')}>{tr?"Kentsel İklim Notları · Araştırma ve bulgular":"Urban Climate Notes · Research & evidence"}</a>
+        <a href={routeHref('/today')}>{tr?"Kentsel İklim Gündemi":"Urban Climate Today"}</a>
         <a href={routeHref('/contact')}>{label('Contact', 'İletişim')}</a>
       </footer>
     </div>
@@ -250,7 +256,7 @@ function isNavigationActive(route: string, href: string) {
   return isActiveRoute(route, href) || (href === '/notes' && isActiveRoute(route, '/today'));
 }
 
-function Search() {
+function Search({tr}:{tr:boolean}) {
   const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -260,6 +266,10 @@ function Search() {
     const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
     if (!terms.length) return [];
 
+    if(tr)return Object.entries(turkish).map(([route,[title,description,content]])=>({
+      title,description,href:localLink(routeHref(route)),type:route.startsWith('/notes/')?'Not':route.startsWith('/today/')?'Yazı':'Sayfa',
+      searchable:normalize([title,description,content,route,sectionSearchContent.find(s=>s.href===route)?.content].join(' '))
+    })).filter(item=>terms.every(t=>item.searchable.includes(normalize(t)))).slice(0,6);
     const noteResults = notes
       .map((note) => {
         const markdown = getArticleMarkdown(note.source);
@@ -285,7 +295,7 @@ function Search() {
       }));
 
     return [...noteResults, ...pageResults].slice(0, 6);
-  }, [query]);
+  }, [query,tr]);
 
   useEffect(() => {
     const closeOnOutsideClick = (event: MouseEvent) => {
@@ -314,7 +324,7 @@ function Search() {
 
   useEffect(() => {
     setActiveIndex(-1);
-  }, [query]);
+  }, [query,tr]);
 
   function selectResult(index: number) {
     const result = results[index];
@@ -349,7 +359,7 @@ function Search() {
           <circle cx="10.8" cy="10.8" r="6.6" />
           <path d="m16 16 4.1 4.1" />
         </svg>
-        <label className="visually-hidden" htmlFor="site-search">Search this site</label>
+        <label className="visually-hidden" htmlFor="site-search">{tr?"Sitede ara":"Search this site"}</label>
         <input
           ref={inputRef}
           id="site-search"
@@ -362,7 +372,7 @@ function Search() {
             setIsOpen(true);
           }}
           onKeyDown={handleKeyDown}
-          placeholder="Search the site"
+          placeholder={tr?"Sitede ara":"Search the site"}
           autoComplete="off"
           aria-autocomplete="list"
           aria-expanded={isOpen && Boolean(query.trim())}
@@ -373,7 +383,7 @@ function Search() {
           <button
             className="search-clear"
             type="button"
-            aria-label="Clear search"
+            aria-label={tr?"Aramayı temizle":"Clear search"}
             onClick={() => {
               setQuery('');
               setIsOpen(true);
@@ -388,11 +398,11 @@ function Search() {
       {isOpen && query.trim() && (
         <div className="search-results" id="search-results">
           <div className="search-results-heading">
-            <span>{results.length ? 'Search results' : 'No results'}</span>
-            {results.length > 0 && <span>{results.length} {results.length === 1 ? 'match' : 'matches'}</span>}
+            <span>{tr?(results.length?'Arama sonuçları':'Sonuç bulunamadı'):results.length ? 'Search results' : 'No results'}</span>
+            {results.length > 0 && <span>{results.length} {tr?'sonuç':results.length === 1 ? 'match' : 'matches'}</span>}
           </div>
           {results.length ? (
-            <ul role="listbox" aria-label="Search results">
+            <ul role="listbox" aria-label={tr?"Arama sonuçları":"Search results"}>
               {results.map((result, index) => (
                 <li key={result.href} role="presentation">
                   <a
@@ -414,14 +424,14 @@ function Search() {
           ) : (
             <div className="search-empty">
               <span className="search-empty-icon" aria-hidden="true">⌕</span>
-              <p>No pages match “{query.trim()}”.</p>
-              <span>Try a topic like Tokyo, heat, or remote sensing.</span>
+              <p>{tr?'“'+query.trim()+'” için sonuç bulunamadı.':'No pages match “'+query.trim()+'”.'}</p>
+              <span>{tr?"Tokyo, sıcaklık veya uzaktan algılama gibi konuları deneyin.":"Try a topic like Tokyo, heat, or remote sensing."}</span>
             </div>
           )}
           {results.length > 0 && (
             <div className="search-results-footer">
-              <span><kbd>↑</kbd><kbd>↓</kbd> to navigate</span>
-              <span><kbd>Enter</kbd> to open</span>
+              <span><kbd>↑</kbd><kbd>↓</kbd>{tr?" gezin":" to navigate"}</span>
+              <span><kbd>Enter</kbd>{tr?" aç":" to open"}</span>
             </div>
           )}
         </div>
@@ -521,17 +531,17 @@ function HomePage({ language }: { language: Language }) {
           </dialog>
         </figure>
       </section>
-      <Publication tr={tr}/><div className="work-links"><a href="/research/thesis/">{tr?"Doktora tezi":"PhD thesis"}</a><a href="/research/locations/">{tr?"Araştırma haritası":"Research map"}</a><a href="/files/Kenan_Colak_Academic_Profile.pdf">{tr?"Tek sayfalık profil":"One-page profile"} · PDF</a></div><Current tr={tr}/>
+      <Publication tr={tr}/><div className="work-links"><a href="/research/thesis/">{tr?"Doktora tezi":"PhD thesis"}</a><a href="/research/locations/">{tr?"Araştırma haritası":"Research map"}</a><a href={tr?"/files/Kenan_Colak_Academic_Profile_TR.pdf":"/files/Kenan_Colak_Academic_Profile.pdf"}>{tr?"Tek sayfalık profil":"One-page profile"} · PDF</a></div><Current tr={tr}/>
       <div className="home-grid">
         <section><h2>{tr?'Akademik gelişmeler':'Academic updates'}</h2>
         <p>{tr?'Kasım 2026 · Antalya çalışmamız ':'November 2026 · Our Antalya study appeared in '}<a href={paper}>Urban Climate</a>{tr?' dergisinde yayımlandı.':'.'}</p>
         <p>{tr?'Temmuz 2026 · Akdeniz Üniversitesinde Şehir ve Bölge Planlama doktoramı tamamladım.':'July 2026 · I completed my PhD in Urban and Regional Planning at Akdeniz University.'}</p></section>
         <section><h2>{tr?'Yazılar ve yorumlar':'Writing & commentary'}</h2>
         <p><a href={routeHref('/today/austin-reflective-pavements')}>{tr?'Sokakları mı, insanları mı serinletiyoruz?':'Are We Cooling Streets or People?'}</a></p>
-        <a href={routeHref('/notes')}>Urban Climate Notes</a> · <a href={routeHref('/today')}>Urban Climate Today</a></section>
+        <a href={routeHref('/notes')}>{tr?"Kentsel İklim Notları":"Urban Climate Notes"}</a> · <a href={routeHref('/today')}>{tr?"Kentsel İklim Gündemi":"Urban Climate Today"}</a></section>
         <section><h2>{tr?'Atlaslar ve açık araştırma':'Atlases & open research'}</h2>
-        <p><a href={routeHref('/research/so-where-is-it-hot')}>So, Where Is It Hot?</a></p>
-        <a href={routeHref('/research/equal-people-unequal-land')}>Equal People, Unequal Land</a> · <a href="https://github.com/kenancolak">GitHub</a></section>
+        <p><a href={routeHref('/research/so-where-is-it-hot')}>{tr?"Tamam da neresi sıcak?":"So, Where Is It Hot?"}</a></p>
+        <a href={routeHref('/research/equal-people-unequal-land')}>{tr?"Eşit Nüfus, Eşitsiz Alan":"Equal People, Unequal Land"}</a> · <a href="https://github.com/kenancolak">GitHub</a></section>
         <section><h2>{tr?'Araştırma işbirlikleri':'Research collaboration'}</h2>
         <p>{tr?'Avrupa ve Akdeniz kentlerinde arazi kullanımı, kent morfolojisi ve sıcağa maruz kalma üzerine karşılaştırmalı çalışmalar için işbirliğine açığım.':'I welcome collaborations comparing land use, urban form and heat exposure across European and Mediterranean cities.'}</p>
         <a href={routeHref('/collaboration')}>{tr?'İşbirliği alanları':'Collaboration interests'}</a> · <a href={'mailto:'+contactEmail}>{contactEmail}</a></section>
@@ -744,7 +754,7 @@ function AtlasesPage({ language }: { language: Language }) {
         description={tr ? 'Nüfus coğrafyası ve aşırı sıcaklar üzerine ülke haritaları.' : 'Explore country maps of population geography and extreme heat.'}
       />
       <Explorer tr={tr}/>
-      <EqualLandCard />
+      <EqualLandCard tr={tr}/>
       <HeatAtlasCard language={language} />
     </div>
   );
@@ -755,8 +765,8 @@ function ResearchPage({ language }: { language: Language }) {
   return <><PageIntro eyebrow={tr?'Araştırma alanları':'Research areas'} title={tr?'Araştırmalar':'Research'} description={tr?'Kentsel iklim, kent morfolojisi ve arazi kullanımı, mekânsal planlama ve erişilebilirlik.':'Urban climate, urban morphology and land use, spatial planning and accessibility.'}/>
   <WorkNav tr={tr}/>
   <section id="publications" style={{scrollMarginTop:140}}><h2>{tr?'Hakemli yayınlar':'Peer-reviewed publications'}</h2><Publication tr={tr}/><Cite tr={tr}/><p><a href="https://doi.org/10.31407/ijees12.428">The use of Geographic Information Systems in preventing illegal excavations for the destruction of cultural heritage</a> · IJEES, 2022</p><Cite tr={tr} index={1}/><a href={routeHref('/cv')}>{tr?'Akademik özgeçmiş':'Academic CV'}</a></section>
-  <Current tr={tr}/><section><h2>{tr?'Yöntemler ve veriler':'Methods & data'}</h2><p>{tr?'Antalya’da Landsat yüzey sıcaklıklarını Sentinel-2 arazi örtüsü verileriyle birlikte inceliyorum. Zaman içindeki değişimi karşılaştırmak için rastgele orman sınıflandırmasıyla belirlediğim alanlardan özelliklerini koruyanları seçiyorum. Basel’de ise saatlik yaya sayımlarını hava koşullarıyla eşleştiriyorum.':'In Antalya, I combine Landsat surface temperatures with Sentinel-2 land cover data. I use random forest classification to identify areas that retain their land cover over time. In Basel, I match hourly pedestrian counts with weather observations.'}</p></section><h2>{tr?'Araştırma projeleri':'Research projects'}</h2><ProjectCards />
-  <h2>{tr?'Açık araştırma ve atlaslar':'Open research & atlases'}</h2><a href="https://github.com/kenancolak">GitHub</a><HeatAtlasCard language={language}/><EqualLandCard /></>;
+  <Current tr={tr}/><section><h2>{tr?'Yöntemler ve veriler':'Methods & data'}</h2><p>{tr?'Antalya’da Landsat yüzey sıcaklıklarını Sentinel-2 arazi örtüsü verileriyle birlikte inceliyorum. Zaman içindeki değişimi karşılaştırmak için rastgele orman sınıflandırmasıyla belirlediğim alanlardan özelliklerini koruyanları seçiyorum. Basel’de ise saatlik yaya sayımlarını hava koşullarıyla eşleştiriyorum.':'In Antalya, I combine Landsat surface temperatures with Sentinel-2 land cover data. I use random forest classification to identify areas that retain their land cover over time. In Basel, I match hourly pedestrian counts with weather observations.'}</p></section><h2>{tr?'Araştırma projeleri':'Research projects'}</h2>{tr?<ProjectsTR/>:<ProjectCards/>}
+  <h2>{tr?'Açık araştırma ve atlaslar':'Open research & atlases'}</h2><a href="https://github.com/kenancolak">GitHub</a><HeatAtlasCard language={language}/><EqualLandCard tr={tr}/></>;
 }
 
 function NotFoundPage() {
