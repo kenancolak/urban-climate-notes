@@ -36,6 +36,7 @@ function replaceMeta(html, attribute, key, content) {
 }
 
 function resolveAssetUrl(assetUrl) {
+  if (assetUrl.startsWith('/atlas/')) return assetUrl;
   if (assetUrl.includes('/images/optimized/')) return assetUrl;
   const sourcePath = assetUrl.replace(baseUrl, '').replace(/^\/+/, '');
   const asset = Object.entries(manifest).find(([key]) =>

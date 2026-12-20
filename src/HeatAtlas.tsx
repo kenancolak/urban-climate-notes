@@ -33,8 +33,7 @@ export function HeatAtlasCard({ language = 'en' }: { language?: AtlasLanguage })
         <p>{tr ? 'Aşırı sıcaklar nerede sık görülüyor? Sıcak günler nerede artıyor? Ülke haritalarını geçmiş ortalamalarıyla birlikte incele.' : 'Where does extreme heat recur, and where are hot days becoming more frequent? Explore the country maps and their historical baselines.'}</p>
         <a className="text-link" href={root}>{tr ? 'Atlası incele' : 'Explore the atlas'} <span aria-hidden="true">→</span></a>
       </div>
-      <img className="atlas-card-map" src={turkiyeMap} width={2400} height={2400} loading="lazy"
-        alt={tr ? 'Türkiye’de 2026 sıcak gün sayısını 1991–2020 ortalamasıyla karşılaştıran üç panel' : 'Three maps of Türkiye comparing hot days in 2026 with the 1991–2020 average'} />
+      <img src="/atlas/heat-cover.jpg" width={1200} height={628} alt="" className="atlas-card-map" loading="lazy" />
     </article>
   );
 }
@@ -160,6 +159,7 @@ export default function HeatAtlas({ country, language }: { country?: string; lan
       <header className="page-intro">
         <p className="eyebrow">{tr ? 'Araştırma projesi · İklim atlası' : 'Research project · Climate atlas'}</p>
         <h1>{title}</h1>
+        <img src="/atlas/heat-cover.jpg" width={1200} height={628} alt="" className="atlas-title-art" />
         <p>{tr ? 'Aşırı sıcaklar nerede sık görülüyor, sıcak günler nerede artıyor?' : 'Where is extreme heat frequent, and where are hot days becoming more common?'}</p>
       </header>
       <p><a href="#method">{tr ? "Yöntem" : "Method"}</a> · <a href="#countries">{tr ? "Ülke haritaları" : "Country maps"}</a></p>

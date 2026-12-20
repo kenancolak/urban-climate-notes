@@ -302,6 +302,11 @@ export function publicationDate(note: Note) {
   return date;
 }
 
+const atlasCovers: Record<string, string> = {
+  '/research/equal-people-unequal-land': '/atlas/population-cover.jpg',
+  '/research/so-where-is-it-hot': '/atlas/heat-cover.jpg',
+};
+
 export function getSeoForRoute(route: string) {
   if (route === '/today/austin-reflective-pavements') return { title: 'Are We Cooling Streets or People?', description: 'Austin’s reflective pavement trial raises questions about surface temperature, pedestrian comfort and how cities measure climate adaptation.', image: '', type: 'article', publishedTime: '2026-12-02T00:00:00Z', modifiedTime: '', author: 'Kenan Çolak', keywords: ['Austin','Reflective Pavement','Urban Heat','Thermal Comfort','Urban Planning'] };
   if (route === '/today/copenhagen-climate-adaptation-housing-costs') return { title: 'Copenhagen: The Cost of Living in a Safer City', description: 'A Copenhagen housing study examines how climate adaptation and sewer infrastructure costs could affect rents, raising questions about urban density, housing affordability and climate justice.', image: '', type: 'article', publishedTime: '2026-11-25T00:00:00Z', modifiedTime: '', author: 'Kenan Çolak', keywords: ['Copenhagen','Housing','Climate Adaptation','Urban Morphology','Climate Finance'] };
@@ -337,7 +342,7 @@ export function getSeoForRoute(route: string) {
     return {
       title: page.title,
       description: page.description,
-      image: '',
+      image: atlasCovers[route] ?? '',
       type: 'website',
       publishedTime: '',
       author: 'Kenan Çolak',

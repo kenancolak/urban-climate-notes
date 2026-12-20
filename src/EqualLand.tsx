@@ -63,8 +63,7 @@ export function EqualLandCard({ featured = false,tr=false }: { tr?:boolean; feat
         <p>{tr?"Nüfusu dört eşit parçaya ayırırsak her birine ne kadar alan düşer? 15 ülkenin haritasını karşılaştırın.":"How much land does each quarter of a country’s population occupy? Explore 15 country maps."}</p>
         <a className="text-link" href={href}>{tr?"Nüfus atlasını inceleyin":"Explore the atlas"} <span aria-hidden="true">→</span></a>
       </div>
-      <img className="atlas-card-map" src={atlasPath + 'Poland_2025_Population.webp'} width={1080} height={1350}
-        alt={tr?"Polonya’da eşit nüfuslu dört bölge":"Poland divided into four sectors with equal shares of the modelled population"} />
+      <img src="/atlas/population-cover.jpg" width={1200} height={628} alt="" className="atlas-card-map" loading="lazy" />
     </article>
   );
 }
@@ -75,6 +74,7 @@ export default function EqualLand() {
       <header className="page-intro">
         <p className="eyebrow">Research project · Population geography</p>
         <h1>Equal People, Unequal Land</h1>
+        <img src="/atlas/population-cover.jpg" width={1200} height={628} alt="" className="atlas-title-art" />
         <p>If four sectors hold the same share of a country’s population, how different are their areas?</p>
       </header>
       <p><a href="#method">Method</a> · <a href={sourceUrl}>Python code on GitHub</a></p>
@@ -131,7 +131,8 @@ const insights:Record<string,string>={
 };
 export function PopulationTR(){
  return <article className="prose-page equal-land" lang="tr">
- <header className="page-intro"><p className="eyebrow">Araştırma projesi · Nüfus coğrafyası</p><h1>Eşit Nüfus, Eşitsiz Alan</h1><p>Bir ülkeyi, her parçasında nüfusun dörtte biri yaşayacak biçimde iki dik çizgiyle bölsek bu parçaların büyüklükleri ne kadar farklı olurdu?</p></header>
+ <header className="page-intro"><p className="eyebrow">Araştırma projesi · Nüfus coğrafyası</p><h1>Eşit Nüfus, Eşitsiz Alan</h1>
+        <img src="/atlas/population-cover.jpg" width={1200} height={628} alt="" className="atlas-title-art" /><p>Bir ülkeyi, her parçasında nüfusun dörtte biri yaşayacak biçimde iki dik çizgiyle bölsek bu parçaların büyüklükleri ne kadar farklı olurdu?</p></header>
  <p><a href="#method">Yöntem</a> · <a href="#countries">Ülke haritaları</a> · <a href={sourceUrl}>GitHub’daki Python kodu</a></p>
  <nav className="equal-land-country-links" aria-label="Ülkeler">{Object.keys(names).sort((a,b)=>names[a].localeCompare(names[b],'tr')).map(id=><a key={id} href={'#'+id}>{names[id]}</a>)}</nav>
  <section><h2 id="method">Haritaları nasıl hazırladım?</h2>
